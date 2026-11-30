@@ -6,14 +6,15 @@ import { sizeTokens } from './resolve.js';
 
 const DEV = '०१२३४५६७८९';
 const digits = (s) => toWesternDigits(String(s)).replace(/[०-९]/g, (d) => DEV.indexOf(d));
-const WORDS = { ek: 1, do: 2, teen: 3, char: 4, chaar: 4, paanch: 5, panch: 5, chhe: 6, che: 6, saat: 7, aath: 8, nau: 9, das: 10, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, 'एक': 1, 'दो': 2, 'तीन': 3, 'चार': 4, 'पांच': 5, 'पाँच': 5, 'छह': 6, 'छः': 6, 'सात': 7, 'आठ': 8, 'नौ': 9, 'दस': 10 };
-const UNIT = /(?:box(?:es)?|case(?:s)?|carton(?:s)?|peti|petee|bag(?:s)?|sack(?:s)?|bori|katta|pkt|packet(?:s)?|पेटी|बैग|कट्टा|कट्टे|बोरी|डिब्बे|डिब्बा|बॉक्स|केस)/i;
+const WORDS = { ek: 1, do: 2, teen: 3, char: 4, chaar: 4, paanch: 5, panch: 5, chhe: 6, che: 6, saat: 7, aath: 8, nau: 9, das: 10, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, 'واحد': 1, 'اتنين': 2, 'اثنين': 2, 'تلاتة': 3, 'ثلاثة': 3, 'اربعة': 4, 'أربعة': 4, 'خمسة': 5, 'ستة': 6, 'सात': 7, 'एक': 1, 'दो': 2, 'तीन': 3, 'चार': 4, 'पांच': 5, 'पाँच': 5, 'छह': 6, 'छः': 6, 'सात': 7, 'आठ': 8, 'नौ': 9, 'दस': 10 };
+const UNIT = /(?:كراتين|كرتونة|كرتونه|كرتون|شوال|شكاير|كيس|اكياس|أكياس|علبة|علب|صندوق|صناديق|box(?:es)?|case(?:s)?|carton(?:s)?|peti|petee|bag(?:s)?|sack(?:s)?|bori|katta|pkt|packet(?:s)?|पेटी|बैग|कट्टा|कट्टे|बोरी|डिब्बे|डिब्बा|बॉक्स|केस)/i;
 const FILLER = /\b(please|pls|plz|send|bhej(?:o|na)?|bhejna|do|dena|de do|chahiye|chahie|chaiye|need|want|order|kar do|kardo|bhai|bhaiya|sir|ji|kal|subah|wala|wali|ka|ke|ki|aur|and|also|bhi|hai|hain|the|of|me|mein|ko|a|an|i|we)\b|भेज(?:ो|ना|दो)?|चाहिए|दे दो|दो\b|वाला|वाली|का|के|की|और|भी|है/gi;
+const ARFILL = /(?<![\p{L}\p{M}])(?:السلام عليكم|وعليكم السلام|عايز|عايزة|عايزه|محتاج|محتاجة|نحتاج|اريد|أريد|ممكن|من فضلك|لو سمحت|ابعتلي|ابعت|ارسل|يا|باشا|استاذ|أستاذ|اوردر|طلب|من|لي|لنا)(?![\p{L}\p{M}])/gu;
 const ASKPRICE = /(?:@|\brate\b|\bat\b|₹|\brs\.?|\binr\b|रेट|रु\.?)\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:rupees|rs|rupaye|रुपये|रुपए)\b(?:\s*(?:per|ka|के)\s*\w+)?/i;
 
 export function parseOrder(text) {
   const lines = [], skipped = [];
-  for (const seg0 of String(text).split(/\n|;|,|\+|\s(?:aur|and|और)\s/i)) {
+  for (const seg0 of String(text).split(/\n|;|,|،|\+|\s(?:aur|and|और)\s|\sو\s*(?=[\d٠-٩])/i)) {
     let seg = digits(seg0).trim(); if (!seg) continue;
     let ask = null; const pm = seg.match(ASKPRICE);
     if (pm) { ask = +(pm[1] || pm[2]); seg = seg.replace(pm[0], ' '); }
@@ -25,7 +26,7 @@ export function parseOrder(text) {
     else if ((m = seg.match(/^\s*(\d+)\s+(?!\d*\s*(?:kg|g|gm|gram|l|ltr|litre|ml|wala|pack))/i)) || (m = seg.match(/\bx\s*(\d+)\s*$/i))) { qty = +m[1]; seg = seg.replace(m[0], ' '); }
     else if ((m = seg.match(new RegExp(`\\b(${Object.keys(WORDS).join('|')})\\b`, 'i'))) && /[a-z\u0900-\u097f]{3,}/i.test(seg.replace(m[0], ''))) { qty = WORDS[m[1].toLowerCase()]; seg = seg.replace(m[0], ' '); }
     seg = seg.replace(/(\d+)\s*(?:wala|wali|वाला|वाली)/gi, '$1 pack');
-    const desc = seg.replace(FILLER, ' ').replace(/[^\p{L}\p{M}\p{N}\s.]/gu, ' ').replace(/\s+/g, ' ').trim();
+    const desc = seg.replace(ARFILL, ' ').replace(FILLER, ' ').replace(/[^\p{L}\p{M}\p{N}\s.]/gu, ' ').replace(/\s+/g, ' ').trim();
     if (qty == null || desc.replace(/[\d\s.]/g, '').length < 3) { if (desc.length > 2) skipped.push(seg0.trim()); continue; }
     lines.push({ raw: seg0.trim(), desc, qty, unit, askedPrice: ask });
   }
@@ -47,7 +48,7 @@ export function matchLine(line, catalog, qVec, cVecs, th = THRESH) {
     const cp = packOf(c.name); if (rp && cp) adj += rp === cp ? 0.03 : -0.03;
     const ct = normalize(catText(c)), qt = normalize(line.desc).split(' ').filter((w) => w.length >= 3 && !GENERIC.has(w));
     const lex = qt.length ? qt.filter((w) => ct.includes(w)).length / qt.length : 0; adj += 0.08 * lex;
-    return { code: c.code, name: c.name, cos, score: cos + adj, price: c.price };
+    return { code: c.code, name: c.name, nameAr: c.nameAr, cos, score: cos + adj, price: c.price };
   }).sort((a, b) => b.score - a.score);
   const [a, b] = sc, margin = a.score - b.score;
   let status = 'matched'; if (a.cos < th.floor) status = 'no_match'; else if (a.score < th.sure || margin < th.margin) status = 'ask';
@@ -65,7 +66,7 @@ export function decide(order, customer, shop) {
       reasons.push(l.match.status === 'no_match' ? `"${l.raw}" is not in the catalogue (closest item has SIE similarity ${l.match.confidence}, below ${THRESH.floor}), so I will not pick an item.` : `"${l.raw}" could be ${l.match.best.name} or ${l.match.runnerUp.name} (scores ${l.match.best.score.toFixed(3)} vs ${l.match.runnerUp.score.toFixed(3)}), too close to choose.`);
       lines.push(out); continue;
     }
-    const c = by.get(l.match.best.code); out.code = c.code; out.item = c.name; out.listPrice = c.price;
+    const c = by.get(l.match.best.code); out.code = c.code; out.item = c.name; out.itemAr = c.nameAr; out.listPrice = c.price;
     const price = l.askedPrice ?? c.price; out.price = price;
     if (l.askedPrice != null && l.askedPrice < c.cost) { out.decision = 'hold'; bump('hold'); const loss = (c.cost - l.askedPrice) * l.qty; atRisk += loss; out.notes.push('below_cost'); reasons.push(`${c.name}: the asked price ₹${l.askedPrice} is below our cost ₹${c.cost}. ${l.qty} ${c.unit}s would lose ₹${Math.round(loss)}.`); lines.push(out); continue; }
     if (l.askedPrice != null && l.askedPrice < c.price) out.notes.push(`discount_${Math.round((1 - l.askedPrice / c.price) * 1000) / 10}pct`);
@@ -81,7 +82,12 @@ export function decide(order, customer, shop) {
   return { status: worst, total, atRisk: Math.round(atRisk), lines, reasons };
 }
 
+const AR_UNIT = { case: 'كرتونة', bag: 'شوال', sack: 'شوال' };
 const T = {
+  ar: { hi: (n) => `أهلاً ${n}،`,
+    ready: (s) => `طلبك جاهز لموافقة المالك:\n${s.list}\nالإجمالي ₹${s.total}. هنأكد لك بمجرد الموافقة.`,
+    ask: (s) => `محتاجين نتأكد من حاجة واحدة قبل ما نجهز الطلب:\n${s.q}\nمن فضلك رد علينا بكود الصنف أو اسمه.`,
+    hold: (s) => `مش هنقدر نجهز الطلب ده دلوقتي. ${s.why}\nالمالك هيتواصل معاك.` },
   en: { hi: (n) => `Hi ${n},`,
     ready: (s) => `your order is ready for the owner's approval:\n${s.list}\nTotal ₹${s.total}. We will confirm once it is approved.`,
     ask: (s) => `we need one detail before we can process your order:\n${s.q}\nPlease reply with the item code or name.`,
@@ -96,15 +102,15 @@ const T = {
     hold: (s) => `अभी यह ऑर्डर आगे नहीं बढ़ सकता। ${s.why}\nमालिक आपसे बात करेंगे।` },
 };
 const WHY = {
-  credit: { en: (c, o) => `Your account balance is ₹${c.outstanding} against a ₹${c.creditLimit} limit, so this order would pass the limit.`, hinglish: (c, o) => `Aapka balance ₹${c.outstanding} hai aur limit ₹${c.creditLimit}, isliye yeh order limit se upar jayega.`, hi: (c, o) => `आपका बकाया ₹${c.outstanding} है और सीमा ₹${c.creditLimit}, इसलिए यह ऑर्डर सीमा से ऊपर जाएगा।` },
-  overdue: { en: (c) => `An earlier invoice is ${c.overdueDays} days overdue.`, hinglish: (c) => `Ek purana bill ${c.overdueDays} din se pending hai.`, hi: (c) => `एक पुराना बिल ${c.overdueDays} दिन से बकाया है।` },
-  price: { en: () => `We cannot supply at the price asked for one item.`, hinglish: () => `Ek item ke liye jo rate bola hai us par supply nahi ho sakti.`, hi: () => `एक आइटम के लिए बताए गए रेट पर सप्लाई नहीं हो सकती।` },
+  credit: { ar: (c) => `رصيدك المستحق ₹${c.outstanding} والحد ₹${c.creditLimit}، فالطلب ده هيتخطى الحد.`, en: (c, o) => `Your account balance is ₹${c.outstanding} against a ₹${c.creditLimit} limit, so this order would pass the limit.`, hinglish: (c, o) => `Aapka balance ₹${c.outstanding} hai aur limit ₹${c.creditLimit}, isliye yeh order limit se upar jayega.`, hi: (c, o) => `आपका बकाया ₹${c.outstanding} है और सीमा ₹${c.creditLimit}, इसलिए यह ऑर्डर सीमा से ऊपर जाएगा।` },
+  overdue: { ar: (c) => `في فاتورة قديمة متأخرة ${c.overdueDays} يوم.`, en: (c) => `An earlier invoice is ${c.overdueDays} days overdue.`, hinglish: (c) => `Ek purana bill ${c.overdueDays} din se pending hai.`, hi: (c) => `एक पुराना बिल ${c.overdueDays} दिन से बकाया है।` },
+  price: { ar: () => `مش هنقدر نوفر صنف بالسعر المطلوب.`, en: () => `We cannot supply at the price asked for one item.`, hinglish: () => `Ek item ke liye jo rate bola hai us par supply nahi ho sakti.`, hi: () => `एक आइटम के लिए बताए गए रेट पर सप्लाई नहीं हो सकती।` },
 };
 
 export function composeReply(res, customer) {
   const L = customer.lang in T ? customer.lang : 'en', t = T[L];
   const ok = res.lines.filter((l) => l.decision === 'accept');
-  const list = ok.map((l) => `• ${l.item}: ${l.fill} ${l.unit}${l.fill > 1 ? 's' : ''} × ₹${l.price} = ₹${l.amount}${l.backorder ? ` (${l.backorder} later)` : ''}`).join('\n');
+  const list = ok.map((l) => L === 'ar' ? `• ${l.itemAr || l.item}: ${l.fill} ${AR_UNIT[l.unit] || l.unit} × ₹${l.price} = ₹${l.amount}${l.backorder ? ` (${l.backorder} لاحقاً)` : ''}` : `• ${l.item}: ${l.fill} ${l.unit}${l.fill > 1 ? 's' : ''} × ₹${l.price} = ₹${l.amount}${l.backorder ? ` (${l.backorder} later)` : ''}`).join('\n');
   let body, needsApproval = false;
   if (res.status === 'ask') {
     const q = res.lines.filter((l) => l.decision === 'ask' || l.decision === 'not_in_catalogue').map((l) => l.decision === 'ask' ? `"${l.raw}": ${l.match.best.code} ${l.match.best.name} (₹${l.match.best.price}) or ${l.match.runnerUp.code} ${l.match.runnerUp.name} (₹${l.match.runnerUp.price})?` : `"${l.raw}": we could not find this item in our list.`).join('\n');
@@ -124,8 +130,8 @@ export function guard(msg, res, customer, shop) {
   const costs = shop.catalog.filter((c) => res.lines.some((l) => l.code === c.code)).map((c) => String(c.cost));
   checks.push(['no cost or margin disclosed', !/\b(cost|margin|profit)\b|लागत|मुनाफ़ा/i.test(msg.text) && !nums.some((n) => costs.includes(n) && !allowed.has(n))]);
   checks.push(['no unapproved commitment', !(msg.needsApproval && /\b(confirmed|dispatched|shipped|delivered)\b|भेज दिया|भेज दी|dispatch ho gaya/i.test(msg.text))]);
-  const hasDev = /[\u0900-\u097f]/.test(msg.text);
-  checks.push([`language matches buyer (${msg.lang})`, msg.lang === 'hi' ? hasDev : !hasDev]);
+  const hasDev = /[\u0900-\u097f]/.test(msg.text), hasAr = /[\u0600-\u06ff]/.test(msg.text);
+  checks.push([`language matches buyer (${msg.lang})`, msg.lang === 'ar' ? hasAr && !hasDev : msg.lang === 'hi' ? hasDev && !hasAr : !hasDev && !hasAr]);
   checks.push(['every ₹ figure comes from the computed order', nums.every((n) => allowed.has(n))]);
   checks.push(['no other customer named', !shop.customers.some((c) => c.id !== customer.id && msg.text.includes(c.name))]);
   return { pass: checks.every((c) => c[1]), checks: checks.map(([name, ok]) => ({ name, ok })) };

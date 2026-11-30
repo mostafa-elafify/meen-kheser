@@ -29,7 +29,7 @@ export const lang = () => localStorage.getItem('mk:lang') || 'en';
 export const tr = () => I18N[lang()];
 const ltr = (x) => `<bdi dir="ltr">${esc(x)}</bdi>`;
 
-const LANG = { hinglish: 'Hinglish', en: 'English', hi: 'हिन्दी' };
+const LANG = { ar: 'العربية', hinglish: 'Hinglish', en: 'English', hi: 'हिन्दी' };
 const CLS = { ready_for_approval: 'ok', ask: 'warn', hold: 'bad' };
 const inr = (n) => '₹' + new Intl.NumberFormat('en-IN').format(Math.round(n));
 

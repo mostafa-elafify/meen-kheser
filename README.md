@@ -5,7 +5,7 @@
 **Infer-a-thon with Superlinked, Track 1: Agentic Businesses in India. Solo entry by Mostafa Elafify.**
 
 - **Workflow:** A small FMCG distributor in Pune gets orders from kirana shops on WhatsApp. Today someone reads each message, guesses which item "Maggi 12 wala box" is, checks stock and the buyer's credit by hand, and types it into the books. A wrong guess or a below-cost price costs real money.
-- **Input:** The buyer's message as written, in Hinglish, English or Hindi (Devanagari). Text works today. Voice notes, photos of handwritten lists and PDF purchase orders are the next adapters (see "What is proven" below).
+- **Input:** The buyer's message as written, in Arabic, Hinglish, English or Hindi (Devanagari). Text works today. Voice notes, photos of handwritten lists and PDF purchase orders are the next adapters (see "What is proven" below).
 - **Action:** The agent pulls out typed order lines (item, quantity, unit, asked price), matches each to the catalogue with SIE embeddings and shows how sure it is, then decides: **ready for approval**, **ask** (two items are too close, or nothing matches), or **hold** (a rule: below cost, over the credit limit, invoice more than 60 days overdue). It replies in the buyer's language after a guard check, and anything that commits money waits for the owner to approve. Output is structured JSON plus the messages.
 - **Proof:** Every decision shows its numbers (SIE similarity and gap to the runner-up per line, order total, exposure against the credit limit, loss against cost). All money figures are computed in code, never by a language model. `node tests/desk.mjs` runs the five sample orders against a live SIE endpoint and fail if any decision changes.
 
@@ -21,7 +21,7 @@ What this agent adds, as far as those public pages say (I could not use their pr
 
 | # | Buyer | Message | Result |
 | --- | --- | --- | --- |
-| 1 | Patil Kirana (Hinglish) | `bhai Maggi 12 wala box 5 aur 2 bag tata namak bhej do` | Matched, ready for approval, Rs 2,040. |
+| 1 | Al Noor Supply Centre (Arabic) | `السلام عليكم، عايز ٥ كراتين ماجى اندومي ١٢ علبة و ٢ شوال ملح تاتا من فضلك` | Matched from messy Arabic spelling ("ماجى اندومي" is Maggi noodles), ready for approval, Rs 2,040. Reply in Arabic, guard passed. |
 | 2 | Gupta General Store (English) | `Please send 6 cases Aashirvaad atta 5kg and 4 cases Taj Mahal tea 250g` | **Held**: Rs 19,080 plus Rs 36,500 owed is over the Rs 40,000 limit. Rs 15,580 at risk. |
 | 3 | Patil Kirana (Hinglish) | `3 peti fortune tel 1 litre @1650, 2 box red label chai` | **Held**: Rs 1,650 asked for a case that costs us Rs 1,690, a Rs 120 loss. |
 | 4 | Patil Kirana (Hinglish) | `5 peti aashirvaad atta chahiye` | **Asks**: 5kg or 10kg? Scores 0.962 vs 0.953, too close. No guess. |
@@ -31,7 +31,7 @@ Data is synthetic (`data/desk/shop.json`, `data/desk/cases.json`); the brief all
 
 ## What is proven, honestly
 
-- **Proven live (SIE embeddings, run with open-source `sie-server` 0.11.3, model `intfloat/multilingual-e5-small`):** text orders in 2 scripts and 3 languages, matching with confidence, the ask path, hold rules, guarded replies, JSON. The results shown on the site were produced by that run (`npm run desk`).
+- **Proven live (SIE embeddings, run with open-source `sie-server` 0.11.3, model `intfloat/multilingual-e5-small`):** text orders in 3 scripts (Arabic, Devanagari, Latin) and 4 writing styles (Egyptian Arabic, Hindi, Hinglish, English), matching with confidence, the ask path, hold rules, guarded replies, JSON. The results shown on the site were produced by that run (`npm run desk`).
 - **Not yet proven:** voice notes, photos of handwritten lists and PDFs. The brief asks for three input formats, so this is open work, not a claim. This README will say which of them ran live and which ran locally once they do.
 - **The "try your own order" box** needs an SIE server behind the site. With no server it shows "No connection to the server, try again" and nothing else. It never falls back to a weaker matcher.
 - **The guard is rule-based** (five checks: no cost or margin disclosed, no commitment before approval, reply language matches the buyer, every rupee figure comes from the computed order, no other buyer named). It is not an SIE guard model yet.

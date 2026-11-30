@@ -1,7 +1,72 @@
 [
- { "id": "ORD-1", "format": "whatsapp_text", "lang": "hinglish", "customer": "C-101", "text": "bhai Maggi 12 wala box 5 aur 2 bag tata namak bhej do", "expect": { "status": "ready_for_approval", "codes": ["MAG-70-12", "TAT-SLT-1"] } },
- { "id": "ORD-2", "format": "whatsapp_text", "lang": "en", "customer": "C-102", "text": "Please send 6 cases Aashirvaad atta 5kg and 4 cases Taj Mahal tea 250g", "expect": { "status": "hold", "codes": ["AAS-ATA-5", "TAJ-TEA-250"] } },
- { "id": "ORD-3", "format": "whatsapp_text", "lang": "hinglish", "customer": "C-101", "text": "3 peti fortune tel 1 litre @1650, 2 box red label chai", "expect": { "status": "hold", "codes": ["FOR-OIL-1", "RED-TEA-250"] } },
- { "id": "ORD-4", "format": "whatsapp_text", "lang": "hinglish", "customer": "C-101", "text": "5 peti aashirvaad atta chahiye", "expect": { "status": "ask", "codes": [null] } },
- { "id": "ORD-5", "format": "whatsapp_text", "lang": "hi", "customer": "C-103", "text": "5 पेटी मैगी 12 वाला, २ बैग नमक, 3 पेटी लक्स साबुन", "expect": { "status": "ready_for_approval", "codes": ["MAG-70-12", "TAT-SLT-1", "LUX-100"] } }
+ {
+  "id": "ORD-1",
+  "format": "whatsapp_text",
+  "lang": "ar",
+  "customer": "C-105",
+  "text": "السلام عليكم، عايز ٥ كراتين ماجى اندومي ١٢ علبة و ٢ شوال ملح تاتا من فضلك",
+  "expect": {
+   "status": "ready_for_approval",
+   "codes": [
+    "MAG-70-12",
+    "TAT-SLT-1"
+   ]
+  }
+ },
+ {
+  "id": "ORD-2",
+  "format": "whatsapp_text",
+  "lang": "en",
+  "customer": "C-102",
+  "text": "Please send 6 cases Aashirvaad atta 5kg and 4 cases Taj Mahal tea 250g",
+  "expect": {
+   "status": "hold",
+   "codes": [
+    "AAS-ATA-5",
+    "TAJ-TEA-250"
+   ]
+  }
+ },
+ {
+  "id": "ORD-3",
+  "format": "whatsapp_text",
+  "lang": "hinglish",
+  "customer": "C-101",
+  "text": "3 peti fortune tel 1 litre @1650, 2 box red label chai",
+  "expect": {
+   "status": "hold",
+   "codes": [
+    "FOR-OIL-1",
+    "RED-TEA-250"
+   ]
+  }
+ },
+ {
+  "id": "ORD-4",
+  "format": "whatsapp_text",
+  "lang": "hinglish",
+  "customer": "C-101",
+  "text": "5 peti aashirvaad atta chahiye",
+  "expect": {
+   "status": "ask",
+   "codes": [
+    null
+   ]
+  }
+ },
+ {
+  "id": "ORD-5",
+  "format": "whatsapp_text",
+  "lang": "hi",
+  "customer": "C-103",
+  "text": "5 पेटी मैगी 12 वाला, २ बैग नमक, 3 पेटी लक्स साबुन",
+  "expect": {
+   "status": "ready_for_approval",
+   "codes": [
+    "MAG-70-12",
+    "TAT-SLT-1",
+    "LUX-100"
+   ]
+  }
+ }
 ]

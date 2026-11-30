@@ -10,23 +10,23 @@
   {
    "meta": {
     "format": "whatsapp_text",
-    "lang": "hinglish",
-    "text": "bhai Maggi 12 wala box 5 aur 2 bag tata namak bhej do"
+    "lang": "ar",
+    "text": "السلام عليكم، عايز ٥ كراتين ماجى اندومي ١٢ علبة و ٢ شوال ملح تاتا من فضلك"
    },
    "result": {
     "order_id": "ORD-1",
     "customer": {
-     "id": "C-101",
-     "name": "Patil Kirana, Kothrud",
-     "lang": "hinglish"
+     "id": "C-105",
+     "name": "مركز النور للتموين، كامب",
+     "lang": "ar"
     },
     "status": "ready_for_approval",
     "requires_human_approval": true,
     "lines": [
      {
-      "raw": "bhai Maggi 12 wala box 5",
+      "raw": "عايز ٥ كراتين ماجى اندومي ١٢ علبة",
       "qty": 5,
-      "unit": "box",
+      "unit": "كراتين",
       "asked_price": null,
       "decision": "accept",
       "item_code": "MAG-70-12",
@@ -34,28 +34,28 @@
       "price": 168,
       "fill_qty": 5,
       "backorder_qty": 0,
-      "confidence": 0.976,
-      "similarity": 0.866,
-      "margin": 0.061,
+      "confidence": 0.945,
+      "similarity": 0.865,
+      "margin": 0.034,
       "candidates": [
        {
         "code": "MAG-70-12",
         "name": "Maggi 2-Minute Masala Noodles 70g, case of 12",
-        "score": 0.976
+        "score": 0.945
        },
        {
         "code": "MAG-280-6",
         "name": "Maggi Masala Noodles 280g family pack, case of 6",
-        "score": 0.915
+        "score": 0.911
        }
       ],
       "runner_up": "MAG-280-6",
       "notes": []
      },
      {
-      "raw": "2 bag tata namak bhej do",
+      "raw": "٢ شوال ملح تاتا من فضلك",
       "qty": 2,
-      "unit": "bag",
+      "unit": "شوال",
       "asked_price": null,
       "decision": "accept",
       "item_code": "TAT-SLT-1",
@@ -63,19 +63,19 @@
       "price": 600,
       "fill_qty": 2,
       "backorder_qty": 0,
-      "confidence": 0.927,
-      "similarity": 0.847,
-      "margin": 0.121,
+      "confidence": 0.945,
+      "similarity": 0.865,
+      "margin": 0.079,
       "candidates": [
        {
         "code": "TAT-SLT-1",
         "name": "Tata Salt 1kg, bag of 25",
-        "score": 0.927
+        "score": 0.945
        },
        {
         "code": "AAS-ATA-5",
         "name": "Aashirvaad Whole Wheat Atta 5kg, case of 4",
-        "score": 0.807
+        "score": 0.865
        }
       ],
       "runner_up": "AAS-ATA-5",
@@ -88,9 +88,9 @@
     "skipped_text": [],
     "messages": [
      {
-      "to": "Patil Kirana, Kothrud",
-      "lang": "hinglish",
-      "text": "Namaste Patil Kirana, Kothrud, aapka order owner ke approval ke liye ready hai:\n• Maggi 2-Minute Masala Noodles 70g, case of 12: 5 boxs × ₹168 = ₹840\n• Tata Salt 1kg, bag of 25: 2 bags × ₹600 = ₹1200\nTotal ₹2040. Approve hote hi confirm kar denge.",
+      "to": "مركز النور للتموين، كامب",
+      "lang": "ar",
+      "text": "أهلاً مركز النور للتموين، كامب، طلبك جاهز لموافقة المالك:\n• ماجي نودلز ماسالا ٧٠ جرام، كرتونة ١٢: 5 كراتين × ₹168 = ₹840\n• ملح تاتا ١ كيلو، شوال ٢٥: 2 شوال × ₹600 = ₹1200\nالإجمالي ₹2040. هنأكد لك بمجرد الموافقة.",
       "needsApproval": true,
       "guard": {
        "pass": true,
@@ -104,7 +104,7 @@
          "ok": true
         },
         {
-         "name": "language matches buyer (hinglish)",
+         "name": "language matches buyer (ar)",
          "ok": true
         },
         {
@@ -156,8 +156,8 @@
       "fill_qty": 6,
       "backorder_qty": 0,
       "confidence": 1,
-      "similarity": 0.917,
-      "margin": 0.149,
+      "similarity": 0.898,
+      "margin": 0.144,
       "candidates": [
        {
         "code": "AAS-ATA-5",
@@ -167,7 +167,7 @@
        {
         "code": "AAS-ATA-10",
         "name": "Aashirvaad Whole Wheat Atta 10kg, case of 2",
-        "score": 0.888
+        "score": 0.874
        }
       ],
       "runner_up": "AAS-ATA-10",
@@ -185,8 +185,8 @@
       "fill_qty": 4,
       "backorder_qty": 0,
       "confidence": 1,
-      "similarity": 0.918,
-      "margin": 0.107,
+      "similarity": 0.909,
+      "margin": 0.105,
       "candidates": [
        {
         "code": "TAJ-TEA-250",
@@ -196,7 +196,7 @@
        {
         "code": "RED-TEA-250",
         "name": "Red Label Tea 250g, case of 24",
-        "score": 0.931
+        "score": 0.924
        }
       ],
       "runner_up": "RED-TEA-250",
@@ -278,22 +278,22 @@
       "price": 1650,
       "fill_qty": null,
       "backorder_qty": null,
-      "confidence": 0.971,
-      "similarity": 0.851,
+      "confidence": 0.97,
+      "similarity": 0.85,
       "margin": 0.097,
       "candidates": [
        {
         "code": "FOR-OIL-1",
         "name": "Fortune Sunflower Oil 1L pouch, case of 12",
-        "score": 0.971
+        "score": 0.97
        },
        {
-        "code": "AMU-MLK-1",
-        "name": "Amul Taaza Milk 1L tetra pack, case of 12",
-        "score": 0.874
+        "code": "FOR-OIL-5",
+        "name": "Fortune Sunflower Oil 5L jar, case of 4",
+        "score": 0.873
        }
       ],
-      "runner_up": "AMU-MLK-1",
+      "runner_up": "FOR-OIL-5",
       "notes": [
        "below_cost"
       ]
@@ -311,7 +311,7 @@
       "backorder_qty": 0,
       "confidence": 0.936,
       "similarity": 0.856,
-      "margin": 0.087,
+      "margin": 0.098,
       "candidates": [
        {
         "code": "RED-TEA-250",
@@ -321,7 +321,7 @@
        {
         "code": "TAJ-TEA-250",
         "name": "Taj Mahal Tea 250g, case of 24",
-        "score": 0.849
+        "score": 0.838
        }
       ],
       "runner_up": "TAJ-TEA-250",
@@ -403,19 +403,19 @@
       "price": null,
       "fill_qty": null,
       "backorder_qty": null,
-      "confidence": 0.962,
-      "similarity": 0.882,
-      "margin": 0.009,
+      "confidence": 0.956,
+      "similarity": 0.876,
+      "margin": 0.004,
       "candidates": [
        {
         "code": "AAS-ATA-5",
         "name": "Aashirvaad Whole Wheat Atta 5kg, case of 4",
-        "score": 0.962
+        "score": 0.956
        },
        {
         "code": "AAS-ATA-10",
         "name": "Aashirvaad Whole Wheat Atta 10kg, case of 2",
-        "score": 0.953
+        "score": 0.952
        }
       ],
       "runner_up": "AAS-ATA-10",
@@ -425,7 +425,7 @@
     "total": 0,
     "at_risk": 0,
     "reasons": [
-     "\"5 peti aashirvaad atta chahiye\" could be Aashirvaad Whole Wheat Atta 5kg, case of 4 or Aashirvaad Whole Wheat Atta 10kg, case of 2 (scores 0.962 vs 0.953), too close to choose."
+     "\"5 peti aashirvaad atta chahiye\" could be Aashirvaad Whole Wheat Atta 5kg, case of 4 or Aashirvaad Whole Wheat Atta 10kg, case of 2 (scores 0.956 vs 0.952), too close to choose."
     ],
     "skipped_text": [],
     "messages": [
@@ -497,19 +497,19 @@
       "price": 168,
       "fill_qty": 5,
       "backorder_qty": 0,
-      "confidence": 0.889,
-      "similarity": 0.859,
-      "margin": 0.021,
+      "confidence": 0.888,
+      "similarity": 0.858,
+      "margin": 0.025,
       "candidates": [
        {
         "code": "MAG-70-12",
         "name": "Maggi 2-Minute Masala Noodles 70g, case of 12",
-        "score": 0.889
+        "score": 0.888
        },
        {
         "code": "AMU-MLK-1",
         "name": "Amul Taaza Milk 1L tetra pack, case of 12",
-        "score": 0.868
+        "score": 0.863
        }
       ],
       "runner_up": "AMU-MLK-1",
@@ -526,19 +526,19 @@
       "price": 600,
       "fill_qty": 2,
       "backorder_qty": 0,
-      "confidence": 0.966,
-      "similarity": 0.886,
-      "margin": 0.13,
+      "confidence": 0.93,
+      "similarity": 0.85,
+      "margin": 0.114,
       "candidates": [
        {
         "code": "TAT-SLT-1",
         "name": "Tata Salt 1kg, bag of 25",
-        "score": 0.966
+        "score": 0.93
        },
        {
         "code": "AAS-ATA-5",
         "name": "Aashirvaad Whole Wheat Atta 5kg, case of 4",
-        "score": 0.835
+        "score": 0.816
        }
       ],
       "runner_up": "AAS-ATA-5",
@@ -555,22 +555,22 @@
       "price": 1790,
       "fill_qty": 3,
       "backorder_qty": 0,
-      "confidence": 0.89,
-      "similarity": 0.89,
-      "margin": 0.056,
+      "confidence": 0.869,
+      "similarity": 0.869,
+      "margin": 0.041,
       "candidates": [
        {
         "code": "LUX-100",
         "name": "Lux Soap 100g, case of 48",
-        "score": 0.89
+        "score": 0.869
        },
        {
-        "code": "TAT-SLT-1",
-        "name": "Tata Salt 1kg, bag of 25",
-        "score": 0.834
+        "code": "SURF-1",
+        "name": "Surf Excel Easy Wash 1kg, case of 10",
+        "score": 0.828
        }
       ],
-      "runner_up": "TAT-SLT-1",
+      "runner_up": "SURF-1",
       "notes": []
      }
     ],

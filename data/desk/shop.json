@@ -6,128 +6,142 @@
   {
    "code": "MAG-70-12",
    "name": "Maggi 2-Minute Masala Noodles 70g, case of 12",
-   "alias": "maggi masala noodles 12 wala box मैगी नूडल्स maggi small 70g packet 12 pack case मैगी छोटा पैकेट",
+   "alias": "maggi masala noodles 12 wala box मैगी नूडल्स maggi small 70g packet 12 pack case मैगी छोटा पैकेट ماجي نودلز ماسالا صغير ماجى اندومي 70 جرام كرتونة 12 علبة",
    "unit": "case",
    "price": 168,
    "cost": 154,
-   "stock": 40
+   "stock": 40,
+   "nameAr": "ماجي نودلز ماسالا ٧٠ جرام، كرتونة ١٢"
   },
   {
    "code": "MAG-280-6",
    "name": "Maggi Masala Noodles 280g family pack, case of 6",
-   "alias": "maggi 280g family pack 6 wala box मैगी maggi big family 280 gram 6 pack मैगी बड़ा पैक",
+   "alias": "maggi 280g family pack 6 wala box मैगी maggi big family 280 gram 6 pack मैगी बड़ा पैक ماجي نودلز كبير عائلي ماجى اندومي 280 جرام كرتونة 6 علب",
    "unit": "case",
    "price": 372,
    "cost": 340,
-   "stock": 14
+   "stock": 14,
+   "nameAr": "ماجي نودلز ماسالا ٢٨٠ جرام عائلي، كرتونة ٦"
   },
   {
    "code": "PAR-G-50",
    "name": "Parle-G Gluco Biscuits 799g, case of 12",
-   "alias": "parle g biscuit glucose pack पारले जी बिस्कुट पारले जी",
+   "alias": "parle g biscuit glucose pack पारले जी बिस्कुट पारले जी بسكويت بارلي جي بارل جي جلوكوز 799 جرام",
    "unit": "case",
    "price": 780,
    "cost": 735,
-   "stock": 22
+   "stock": 22,
+   "nameAr": "بسكويت بارلي جي ٧٩٩ جرام، كرتونة ١٢"
   },
   {
    "code": "TAT-SLT-1",
    "name": "Tata Salt 1kg, bag of 25",
-   "alias": "tata namak salt 1 kg नमक टाटा नमक",
+   "alias": "tata namak salt 1 kg नमक टाटा नमक ملح تاتا ملح طعام 1 كيلو شوال 25 كيس",
    "unit": "bag",
    "price": 600,
    "cost": 566,
-   "stock": 30
+   "stock": 30,
+   "nameAr": "ملح تاتا ١ كيلو، شوال ٢٥"
   },
   {
    "code": "FOR-OIL-1",
    "name": "Fortune Sunflower Oil 1L pouch, case of 12",
-   "alias": "fortune sunflower tel oil refined 1 litre तेल फॉर्च्यून तेल 1 लीटर",
+   "alias": "fortune sunflower tel oil refined 1 litre तेल फॉर्च्यून तेल 1 लीटर زيت فورتشن زيت عباد الشمس 1 لتر كيس كرتونة 12",
    "unit": "case",
    "price": 1740,
    "cost": 1690,
-   "stock": 9
+   "stock": 9,
+   "nameAr": "زيت عباد الشمس فورتشن ١ لتر، كرتونة ١٢"
   },
   {
    "code": "FOR-OIL-5",
    "name": "Fortune Sunflower Oil 5L jar, case of 4",
-   "alias": "fortune sunflower oil 5 litre jar tel फॉर्च्यून तेल 5 लीटर",
+   "alias": "fortune sunflower oil 5 litre jar tel फॉर्च्यून तेल 5 लीटर زيت فورتشن زيت عباد الشمس 5 لتر جركن كرتونة 4",
    "unit": "case",
    "price": 3020,
    "cost": 2950,
-   "stock": 6
+   "stock": 6,
+   "nameAr": "زيت عباد الشمس فورتشن ٥ لتر، كرتونة ٤"
   },
   {
    "code": "AAS-ATA-5",
    "name": "Aashirvaad Whole Wheat Atta 5kg, case of 4",
-   "alias": "aashirvaad atta gehu ka atta 5 kg आटा आशीर्वाद आटा 5 किलो",
+   "alias": "aashirvaad atta gehu ka atta 5 kg आटा आशीर्वाद आटा 5 किलो دقيق اشيرفاد اتا طحين قمح 5 كيلو",
    "unit": "case",
    "price": 1020,
    "cost": 975,
-   "stock": 18
+   "stock": 18,
+   "nameAr": "دقيق قمح كامل اشيرفاد ٥ كيلو، كرتونة ٤"
   },
   {
    "code": "AAS-ATA-10",
    "name": "Aashirvaad Whole Wheat Atta 10kg, case of 2",
-   "alias": "aashirvaad atta 10 kg आटा आशीर्वाद आटा 10 किलो",
+   "alias": "aashirvaad atta 10 kg आटा आशीर्वाद आटा 10 किलो دقيق اشيرفاد اتا طحين قمح 10 كيلو",
    "unit": "case",
    "price": 1010,
    "cost": 968,
-   "stock": 12
+   "stock": 12,
+   "nameAr": "دقيق قمح كامل اشيرفاد ١٠ كيلو، كرتونة ٢"
   },
   {
    "code": "SUG-1",
    "name": "Sugar 1kg, sack of 30",
-   "alias": "chini sugar cheeni 1 kg चीनी चीनी शक्कर",
+   "alias": "chini sugar cheeni 1 kg चीनी चीनी शक्कर سكر ابيض 1 كيلو شوال 30",
    "unit": "sack",
    "price": 1380,
    "cost": 1325,
-   "stock": 25
+   "stock": 25,
+   "nameAr": "سكر ١ كيلو، شوال ٣٠"
   },
   {
    "code": "TAJ-TEA-250",
    "name": "Taj Mahal Tea 250g, case of 24",
-   "alias": "taj mahal chai patti tea 250 gram चाय ताज महल चाय",
+   "alias": "taj mahal chai patti tea 250 gram चाय ताज महल चाय شاي تاج محل تاج ماهال 250 جرام",
    "unit": "case",
    "price": 3240,
    "cost": 3100,
-   "stock": 7
+   "stock": 7,
+   "nameAr": "شاي تاج محل ٢٥٠ جرام، كرتونة ٢٤"
   },
   {
    "code": "RED-TEA-250",
    "name": "Red Label Tea 250g, case of 24",
-   "alias": "red label chai patti tea 250 gram चाय रेड लेबल चाय",
+   "alias": "red label chai patti tea 250 gram चाय रेड लेबल चाय شاي ريد ليبل احمر ليبل 250 جرام",
    "unit": "case",
    "price": 2610,
    "cost": 2490,
-   "stock": 10
+   "stock": 10,
+   "nameAr": "شاي ريد ليبل ٢٥٠ جرام، كرتونة ٢٤"
   },
   {
    "code": "SURF-1",
    "name": "Surf Excel Easy Wash 1kg, case of 10",
-   "alias": "surf excel washing powder detergent 1 kg सर्फ सर्फ एक्सेल",
+   "alias": "surf excel washing powder detergent 1 kg सर्फ सर्फ एक्सेल مسحوق غسيل سيرف اكسل صابون غسيل 1 كيلو",
    "unit": "case",
    "price": 1480,
    "cost": 1420,
-   "stock": 11
+   "stock": 11,
+   "nameAr": "مسحوق غسيل سيرف اكسل ١ كيلو، كرتونة ١٠"
   },
   {
    "code": "LUX-100",
    "name": "Lux Soap 100g, case of 48",
-   "alias": "lux sabun soap bar 100 gram साबुन लक्स साबुन lux",
+   "alias": "lux sabun soap bar 100 gram साबुन लक्स साबुन lux صابون لوكس قطعة صابون 100 جرام",
    "unit": "case",
    "price": 1790,
    "cost": 1720,
-   "stock": 8
+   "stock": 8,
+   "nameAr": "صابون لوكس ١٠٠ جرام، كرتونة ٤٨"
   },
   {
    "code": "AMU-MLK-1",
    "name": "Amul Taaza Milk 1L tetra pack, case of 12",
-   "alias": "amul taaza doodh milk 1 litre दूध अमूल दूध",
+   "alias": "amul taaza doodh milk 1 litre दूध अमूल दूध لبن امول تازه حليب 1 لتر",
    "unit": "case",
    "price": 744,
    "cost": 720,
-   "stock": 20
+   "stock": 20,
+   "nameAr": "لبن أمول تازة ١ لتر، كرتونة ١٢"
   }
  ],
  "customers": [
@@ -166,6 +180,15 @@
    "outstanding": 24000,
    "overdueDays": 71,
    "history": "one invoice 71 days overdue"
+  },
+  {
+   "id": "C-105",
+   "name": "مركز النور للتموين، كامب",
+   "lang": "ar",
+   "creditLimit": 60000,
+   "outstanding": 15000,
+   "overdueDays": 0,
+   "history": "regular buyer, Arabic-speaking, on time"
   }
  ]
 }
