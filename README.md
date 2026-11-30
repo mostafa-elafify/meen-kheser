@@ -7,7 +7,7 @@
 - **Workflow:** A small FMCG distributor in Pune gets orders from kirana shops on WhatsApp. Today someone reads each message, guesses which item "Maggi 12 wala box" is, checks stock and the buyer's credit by hand, and types it into the books. A wrong guess or a below-cost price costs real money.
 - **Input:** The buyer's message as written, in Hinglish, English or Hindi (Devanagari). Text works today. Voice notes, photos of handwritten lists and PDF purchase orders are the next adapters (see "What is proven" below).
 - **Action:** The agent pulls out typed order lines (item, quantity, unit, asked price), matches each to the catalogue with SIE embeddings and shows how sure it is, then decides: **ready for approval**, **ask** (two items are too close, or nothing matches), or **hold** (a rule: below cost, over the credit limit, invoice more than 60 days overdue). It replies in the buyer's language after a guard check, and anything that commits money waits for the owner to approve. Output is structured JSON plus the messages.
-- **Proof:** Every decision shows its numbers (SIE similarity and gap to the runner-up per line, order total, exposure against the credit limit, loss against cost). All money figures are computed in code, never by a language model. `npm test` and `node tests/desk.mjs` run the five sample orders against a live SIE endpoint and fail if any decision changes.
+- **Proof:** Every decision shows its numbers (SIE similarity and gap to the runner-up per line, order total, exposure against the credit limit, loss against cost). All money figures are computed in code, never by a language model. `node tests/desk.mjs` runs the five sample orders against a live SIE endpoint and fail if any decision changes.
 
 Live demo (English default, Arabic one tap away): https://mostafa-elafify.github.io/meen-kheser/ . The "Orders" tab is the order desk. The "Losses" tab is the original loss-finder, kept as the owner's second screen: it reads sales, stock and expense files and finds money leaking (details further down).
 
@@ -21,7 +21,7 @@ What this agent adds, as far as those public pages say (I could not use their pr
 
 | # | Buyer | Message | Result |
 | --- | --- | --- | --- |
-| 1 | Patil Kirana (Hinglish) | `bhai Maggi 12 wala box 5 aur 2 bag tata namak bhej do` | Matched, ready for approval, Rs 2,040. "12 wala" picks the 70g x 12 case over the 280g family pack. |
+| 1 | Patil Kirana (Hinglish) | `bhai Maggi 12 wala box 5 aur 2 bag tata namak bhej do` | Matched, ready for approval, Rs 2,040. |
 | 2 | Gupta General Store (English) | `Please send 6 cases Aashirvaad atta 5kg and 4 cases Taj Mahal tea 250g` | **Held**: Rs 19,080 plus Rs 36,500 owed is over the Rs 40,000 limit. Rs 15,580 at risk. |
 | 3 | Patil Kirana (Hinglish) | `3 peti fortune tel 1 litre @1650, 2 box red label chai` | **Held**: Rs 1,650 asked for a case that costs us Rs 1,690, a Rs 120 loss. |
 | 4 | Patil Kirana (Hinglish) | `5 peti aashirvaad atta chahiye` | **Asks**: 5kg or 10kg? Scores 0.962 vs 0.953, too close. No guess. |
