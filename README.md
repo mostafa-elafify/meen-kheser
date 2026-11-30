@@ -36,7 +36,7 @@ All runs used open-source `sie-server` 0.11.3 on one CPU, 2 GB RAM, no GPU. Noth
 | Format | Status | How |
 | --- | --- | --- |
 | Text (WhatsApp message) in Arabic, Hinglish, Hindi, English | **Proven live on SIE** | matching with `intfloat/multilingual-e5-small` embeddings; results in `data/desk/results.json` come from that run |
-| PDF purchase order | **Proven live on SIE** (one generated PDF, a table) | SIE model `docling` reads the table; lines go to the same matcher (`scripts/desk-extract.py`, `data/desk/extracted.json`) |
+| PDF purchase order | **Proven live on SIE** (one generated PDF, a table) | SIE model `docling:ocr` reads the table; lines go to the same matcher (`scripts/desk-extract.py`, `data/desk/extracted.json`) |
 | Photo / image of a **printed** order sheet | **Proven live on SIE** (one rendered image, English letters) | SIE model `docling:ocr`. The image was drawn by me with a computer font, then rotated, blurred and noised. It is not a camera photo |
 | Photo of a **handwritten** list | **Not proven**, not in the demo | the OCR engine behind `docling:ocr` is built for printed text. No handwritten sample has been read yet |
 | Hindi or Arabic text inside a PDF or image | **Not proven** | only Latin letters were read |

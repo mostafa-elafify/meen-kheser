@@ -6,6 +6,7 @@ export const D = { data: null, shop: null, open: new Set(['ORD-1']), decisions: 
 export const I18N = {
   en: { desk: 'Orders', loss: 'Losses', sie: 'SIE', upload: 'Upload', how: 'How', gear: '⚙ LLM wording', legacy: 'This screen is the original loss-finder (Arabic). It reads the shop\'s sales, stock and expense files and finds money leaking out. The English version of this screen is not written yet.',
     FMT: { whatsapp_text: 'WhatsApp text', voice: 'Voice note', photo: 'Photo of a printed order sheet', pdf: 'PDF purchase order' },
+    hostNote: 'This box needs a hosted SIE server. The public demo does not have one running, so here it will say it cannot connect. That is expected and is not a bug. The five cases above were run on a real SIE server and saved.',
     readBy: (m) => `Read from the file by ${m}`, caseEng: (e) => `Matched by ${e.name} · ${e.model}`,
     ST: { ready_for_approval: 'Ready for approval', ask: 'Asking, not guessing', hold: 'Held by a rule' },
     DEC: { accept: 'accepted', hold: 'held', ask: 'ask', not_in_catalogue: 'not in catalogue', backorder: 'out of stock' },
@@ -17,6 +18,7 @@ export const I18N = {
     yourDec: 'Your decision', decs: { approved: 'approved', rejected: 'rejected', override: 'exception', kept: 'kept held' }, json: 'JSON output', qty: 'qty', asked_price: 'asked price', conf: 'match confidence', gap: 'gap to runner-up', maybe: 'could be', nomatch: 'no matching item', loading: 'Loading...' },
   ar: { desk: 'مكتب الطلبات', loss: 'مين خسر', sie: 'الربط بـ SIE', upload: 'ارفع بياناتك', how: 'إزاي بيشتغل', gear: '⚙ نص بالذكاء الاصطناعي', legacy: '',
     FMT: { whatsapp_text: 'نص واتساب', voice: 'رسالة صوتية', photo: 'صورة ورقة طلب مطبوعة', pdf: 'PDF أمر شراء' },
+    hostNote: 'الخانة دي محتاجة سيرفر SIE شغّال. النسخة العامة مفيهاش سيرفر دلوقتي، فهتقولك إنها مش قادرة تتصل. ده متوقع ومش عطل. الخمس حالات اللي فوق اتشغّلوا على سيرفر SIE حقيقي واتحفظوا.',
     readBy: (m) => `اتقرا من الملف بـ ${m}`, caseEng: (e) => `المطابقة بـ ${e.name} · ${e.model}`,
     ST: { ready_for_approval: 'جاهز للاعتماد', ask: 'بسأل بدل ما أخمّن', hold: 'متوقّف بسبب قاعدة' },
     DEC: { accept: 'مقبول', hold: 'متوقّف', ask: 'سؤال', not_in_catalogue: 'مش في الكتالوج', backorder: 'مفيش مخزون' },
@@ -63,7 +65,7 @@ export function viewDesk() {
   const live = D.live ? caseCard({ meta: { format: 'whatsapp_text', lang: D.live.customer.lang, text: D.liveText }, result: D.live }) : '';
   return `<section class="hero"><div class="stat"><small>${esc(D.data.shop)}</small><b style="font-size:22px">${T.arrived(cs.length)}</b></div><div class="stat"><small>${T.heldN}</small><b>${held.length}</b></div><div class="stat"><small>${T.risk}</small><b>${ltr(inr(risk))}</b></div></section>
   <p class="lead">${T.lead}</p><p class="muted">${T.engine(D.data.engine)}</p>
-  <section class="panel"><h3>${T.tryH}</h3><p class="muted">${T.tryP}</p>
+  <section class="panel"><h3>${T.tryH}</h3><p class="muted">${T.tryP}</p><p class="notice">${T.hostNote}</p>
    <div class="deskform"><select id="dBuyer">${D.shop.customers.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><textarea id="dText" dir="auto" rows="3" placeholder="${T.ph}">${esc(D.liveText || '')}</textarea><button class="primary" id="dRun" ${D.liveBusy ? 'disabled' : ''}>${D.liveBusy ? T.running : T.run}</button></div><p class="muted" id="dMsg">${esc(D.liveMsg)}</p></section>
   ${live}${cs.map(caseCard).join('')}`;
 }
