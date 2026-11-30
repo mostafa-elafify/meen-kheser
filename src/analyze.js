@@ -30,7 +30,7 @@ export function prepare(co, res) {
 
 export const winAr = (P) => `${monthAr(P.from.slice(0, 7))}–${monthAr(P.months[P.months.length - 1])}`;
 const inWin = (P, d) => d >= P.from; const inBase = (P, d) => d <= P.baseTo;
-const lowConf = (rows, f) => rows.filter((r) => (f(r)?.margin ?? 1) < 0.02).length;
+const lowConf = (rows, f) => rows.filter((r) => (f(r)?.margin ?? 1) < 0.01).length;
 
 // 1. a product that sells a lot but loses money --------------------------------------------------------
 function productLoss(P) {
@@ -205,7 +205,7 @@ function expenseVariance(P) {
     const loss = excessMonth * mWin.length;
     const lastM = mWin[mWin.length - 1]; const monthly = (spend[`${b}|${cat}|${lastM}`] || 0) - base * (dmap ? (dmap[b + '|' + lastM] || 0) / dB : 1);
     const unit = dmap ? (m) => (spend[`${b}|${cat}|${m}`] || 0) / (dmap[b + '|' + m] || 1) : null;
-    const rows = P.expenses.filter((e) => e.branch === b && e.cat === cat && e.date >= '2026-07-01').sort((x, y) => (x.date < y.date ? -1 : 1)).slice(-14).map((e) => [e.date, e.description, e.supplier, fmt(e.amount), (e.conf?.margin ?? 1) < 0.02 ? 'راجعها' : 'SIE ✓']);
+    const rows = P.expenses.filter((e) => e.branch === b && e.cat === cat && e.date >= '2026-07-01').sort((x, y) => (x.date < y.date ? -1 : 1)).slice(-14).map((e) => [e.date, e.description, e.supplier, fmt(e.amount), (e.conf?.margin ?? 1) < 0.01 ? 'راجعها' : 'SIE ✓']);
     const nm = expCatAr(cat);
     out.push({
       type: 'expense', key: `expense:${b}:${cat}`, loss, monthly, icon: 'coins',
