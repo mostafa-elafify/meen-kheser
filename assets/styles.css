@@ -28,3 +28,4 @@ dialog{border:0;border-radius:16px;padding:22px;max-width:520px;width:92%;box-sh
 .status{font-size:13px;color:#b8c7d6}.pill{border-radius:999px;padding:3px 12px;background:var(--green-bg);color:var(--green);font-size:13px;display:inline-block}.pill.off{background:#fff4dc;color:var(--amber)}
 .how li{margin-bottom:8px}code{background:#eef2f6;border-radius:6px;padding:1px 6px;font-size:13px}
 @media(max-width:760px){.hero,.grid2{grid-template-columns:1fr}.head{flex-wrap:wrap}.money{margin:0;text-align:start}nav{margin:0;width:100%;overflow:auto}}
+.brand .logo{border-radius:8px;flex:none}

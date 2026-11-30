@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/icon.svg" width="96" alt="Meen Kheser logo"></p>
+<p align="center"><img src="assets/icon-1024.png" width="128" alt="Meen Kheser icon"></p>
 
 # مين خسر؟ (Meen Kheser): finds the money a small company is losing without knowing it
 
