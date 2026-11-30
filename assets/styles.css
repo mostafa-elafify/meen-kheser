@@ -44,3 +44,5 @@ dialog{border:0;border-radius:16px;padding:22px;max-width:520px;width:92%;box-sh
 details pre{background:#0f2a43;color:#d9e6f2;padding:12px;border-radius:10px;overflow:auto;font-size:12px;max-height:340px}
 .dcase td small{color:var(--muted)}.dcase .rows{overflow-x:auto}
 .dls{display:grid;gap:8px}.dl{background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:8px 12px}.dl1{display:flex;justify-content:space-between;gap:8px;align-items:center}.dl2{font-size:13px;color:#33475b;text-align:start}.dl3{font-size:13px;color:var(--muted)}
+nav button{white-space:nowrap}nav{flex-wrap:nowrap}.top{gap:10px}html[dir=ltr] .head h3,html[dir=ltr] .lead{text-align:start}
+@media(max-width:760px){nav button{padding:8px 11px;font-size:15px}}

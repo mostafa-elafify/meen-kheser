@@ -1,7 +1,7 @@
 import { audit, fmt, expCatAr } from './analyze.js';
 import { phrase } from './llm.js';
 import { readWorkbook, loadXLSX } from './excel.js';
-import { viewDesk, deskClick, D } from './deskview.js';
+import { viewDesk, deskClick, D, tr, lang } from './deskview.js';
 import { parseCSV, toCSV, TEMPLATES, buildCompany, LocalBackend, RemoteBackend, resolveAll } from './upload.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -106,8 +106,13 @@ function viewHow() {
   <h3>حدود صريحة</h3><ul><li>البيانات التجريبية متولّدة (شركة وهمية، 3 فروع، 6 شهور) ومزروع فيها خمس مشاكل عشان تتشاف. الكود مش بيقرأ ملف الإجابة، ومشاكل أخرى مش مزروعة ماظهرتش.</li><li>"الخسارة" تقدير من البيانات مش حكم: المصروف الزائد قد يكون له سبب مش مسجل، والتصحيحات قد تكون بضاعة اتباعت تاني. لذلك كل كارت بيقول إيه المعادلة وإيه الدليل.</li><li>الصفحة على GitHub Pages ثابتة، فالربط فيها محسوب مسبقًا بـ SIE وقت البناء. الملفات اللي بترفعها بتتربط بـ SIE لو في سيرفر (<code>npm start</code>) وإلا بمطابقة محلية بديلة بتتعلّم في الواجهة.</li></ul></div>`;
 }
 
+function applyLang() {
+  const T = tr(), L = lang(); document.documentElement.lang = L; document.documentElement.dir = L === 'ar' ? 'rtl' : 'ltr';
+  $('#tabs').innerHTML = [['desk', T.desk], ['findings', T.loss], ['sie', T.sie], ['upload', T.upload], ['how', T.how]].map(([k, v]) => `<button data-tab="${k}">${v}</button>`).join('');
+  $('#gear').textContent = T.gear; $('#lang').textContent = L === 'en' ? 'عربي' : 'EN';
+}
 function render() {
-  const v = $('#view'); v.innerHTML = { desk: viewDesk, findings: viewFindings, sie: viewSie, upload: viewUpload, how: viewHow }[S.tab](); $('#company').innerHTML = S.tab === 'desk' && D.data ? `<span>${esc(D.data.shop)} · ${D.shop.customers.length} مشترين</span>` : `<span>${esc(S.co.company.name)} · ${S.co.branches.length} فروع ·</span> <bdi dir="ltr" class="rng">${esc(S.co.company.from)} → ${esc(S.co.company.to)}</bdi>`;
+  applyLang(); const v = $('#view'); v.innerHTML = (lang() === 'en' && S.tab !== 'desk' ? `<p class="panel muted">${esc(tr().legacy)}</p>` : '') + { desk: viewDesk, findings: viewFindings, sie: viewSie, upload: viewUpload, how: viewHow }[S.tab](); $('#company').innerHTML = S.tab === 'desk' && D.data ? `<span>${esc(tr().shopLine(D.data.shop, D.shop.customers.length))}</span>` : `<span>${esc(S.co.company.name)} · ${S.co.branches.length} فروع ·</span> <bdi dir="ltr" class="rng">${esc(S.co.company.from)} → ${esc(S.co.company.to)}</bdi>`;
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === S.tab));
 }
 async function phraseAll() {
@@ -118,6 +123,7 @@ async function load(co, res, source) {
 }
 document.addEventListener('click', async (e) => {
   const dt = e.target.closest('[data-dtoggle],[data-ddec],#dRun'); if (dt && (await deskClick(dt, S, render, () => RemoteBackend.probe()))) return;
+  if (e.target.closest('#lang')) { localStorage.setItem('mk:lang', lang() === 'en' ? 'ar' : 'en'); return render(); }
   const t = e.target.closest('[data-toggle],[data-approve],[data-dismiss],[data-undo],[data-tab],#gear,#runUpload,#loadDemo,#pickFiles'); if (!t) return;
   if (t.dataset.tab) { S.tab = t.dataset.tab; return render(); }
   if (t.dataset.toggle) { const id = t.dataset.toggle; S.open.has(id) ? S.open.delete(id) : S.open.add(id); return render(); }

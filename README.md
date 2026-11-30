@@ -1,10 +1,55 @@
 <p align="center"><img src="assets/icon-1024.png" width="128" alt="Meen Kheser icon"></p>
 
-# مين خسر؟ (Meen Kheser): finds the money a small company is losing without knowing it
+# Meen Kheser (مين خسر؟): a WhatsApp order desk that asks instead of guessing and holds what loses money
 
-**Infer-a-thon with Superlinked, track: Agentic Businesses. Solo entry by Mostafa Elafify.**
+**Infer-a-thon with Superlinked, Track 1: Agentic Businesses in India. Solo entry by Mostafa Elafify.**
 
-Most tools show a small-business owner a dashboard of numbers. Meen Kheser reads the company's sales, inventory, expense and staff data together and says: **"I found this problem, and this is the money you may be losing because of it."** Each finding comes with the evidence, the exact calculation, an EGP figure, and an action the owner can approve or dismiss.
+- **Workflow:** A small FMCG distributor in Pune gets orders from kirana shops on WhatsApp. Today someone reads each message, guesses which item "Maggi 12 wala box" is, checks stock and the buyer's credit by hand, and types it into the books. A wrong guess or a below-cost price costs real money.
+- **Input:** The buyer's message as written, in Hinglish, English or Hindi (Devanagari). Text works today. Voice notes, photos of handwritten lists and PDF purchase orders are the next adapters (see "What is proven" below).
+- **Action:** The agent pulls out typed order lines (item, quantity, unit, asked price), matches each to the catalogue with SIE embeddings and shows how sure it is, then decides: **ready for approval**, **ask** (two items are too close, or nothing matches), or **hold** (a rule: below cost, over the credit limit, invoice more than 60 days overdue). It replies in the buyer's language after a guard check, and anything that commits money waits for the owner to approve. Output is structured JSON plus the messages.
+- **Proof:** Every decision shows its numbers (SIE similarity and gap to the runner-up per line, order total, exposure against the credit limit, loss against cost). All money figures are computed in code, never by a language model. `npm test` and `node tests/desk.mjs` run the five sample orders against a live SIE endpoint and fail if any decision changes.
+
+Live demo (English default, Arabic one tap away): https://mostafa-elafify.github.io/meen-kheser/ . The "Orders" tab is the order desk. The "Losses" tab is the original loss-finder, kept as the owner's second screen: it reads sales, stock and expense files and finds money leaking (details further down).
+
+## What already exists
+
+The closest product I found is **Shopap** ("WhatsApp Ordering for Distributors & Wholesalers", https://shopap.tech/solutions/distribution/). Its public page says it matches products from free-text or voice orders in Hindi, English or Hinglish, applies retailer pricing, checks inventory and prepares the order for Tally. Others in the same space: Udyant (https://udyant.com/), Paisa AI (https://www.paisaai.in/).
+
+What this agent adds, as far as those public pages say (I could not use their products, so this is a comparison of what they publish): it shows a per-line match confidence and refuses to pick when two items are too close or nothing matches, it holds an order that would sell below our cost or break a credit rule and says exactly how many rupees are at risk and why, it checks every outgoing message with a guard before sending, and it runs on open-source SIE that the distributor can host itself.
+
+## The five sample orders
+
+| # | Buyer | Message | Result |
+| --- | --- | --- | --- |
+| 1 | Patil Kirana (Hinglish) | `bhai Maggi 12 wala box 5 aur 2 bag tata namak bhej do` | Matched, ready for approval, Rs 2,040. "12 wala" picks the 70g x 12 case over the 280g family pack. |
+| 2 | Gupta General Store (English) | `Please send 6 cases Aashirvaad atta 5kg and 4 cases Taj Mahal tea 250g` | **Held**: Rs 19,080 plus Rs 36,500 owed is over the Rs 40,000 limit. Rs 15,580 at risk. |
+| 3 | Patil Kirana (Hinglish) | `3 peti fortune tel 1 litre @1650, 2 box red label chai` | **Held**: Rs 1,650 asked for a case that costs us Rs 1,690, a Rs 120 loss. |
+| 4 | Patil Kirana (Hinglish) | `5 peti aashirvaad atta chahiye` | **Asks**: 5kg or 10kg? Scores 0.962 vs 0.953, too close. No guess. |
+| 5 | Deshmukh Super Market (Hindi) | `5 पेटी मैगी 12 वाला, २ बैग नमक, 3 पेटी लक्स साबुन` | Matched, reply in Hindi, ready for approval. |
+
+Data is synthetic (`data/desk/shop.json`, `data/desk/cases.json`); the brief allows mock data.
+
+## What is proven, honestly
+
+- **Proven live (SIE embeddings, run with open-source `sie-server` 0.11.3, model `intfloat/multilingual-e5-small`):** text orders in 2 scripts and 3 languages, matching with confidence, the ask path, hold rules, guarded replies, JSON. The results shown on the site were produced by that run (`npm run desk`).
+- **Not yet proven:** voice notes, photos of handwritten lists and PDFs. The brief asks for three input formats, so this is open work, not a claim. This README will say which of them ran live and which ran locally once they do.
+- **The "try your own order" box** needs an SIE server behind the site. With no server it shows "No connection to the server, try again" and nothing else. It never falls back to a weaker matcher.
+- **The guard is rule-based** (five checks: no cost or margin disclosed, no commitment before approval, reply language matches the buyer, every rupee figure comes from the computed order, no other buyer named). It is not an SIE guard model yet.
+- Thresholds (`src/desk.js`, `THRESH`) were set by looking at scores on this sample catalogue. They are readable rules, not a trained model, and 14 items is a small catalogue.
+
+## Run it
+
+```
+node tests/desk.mjs                       # needs SIE_BASE_URL (and SIE_API_KEY for SIE Serverless), SIE_MODEL
+npm run desk                              # rebuilds data/desk/results.json from a live SIE run
+npm start                                 # server with /api/embed and /api/health for the live box
+```
+
+Local SIE: `pip install sie-server`, then `sie-server serve --device cpu --port 8765 --models intfloat/multilingual-e5-small` and `SIE_BASE_URL=http://localhost:8765 SIE_MODEL=intfloat/multilingual-e5-small`.
+
+---
+
+# Part 2: the loss-finder (original build)
 
 - Live demo (Arabic-first): https://mostafa-elafify.github.io/meen-kheser/
 - Demo video (Egyptian Arabic narration, English technical terms): [https://github.com/mostafa-elafify/meen-kheser/raw/main/video/meen-kheser-demo.mp4](https://github.com/mostafa-elafify/meen-kheser/raw/main/video/meen-kheser-demo.mp4)
