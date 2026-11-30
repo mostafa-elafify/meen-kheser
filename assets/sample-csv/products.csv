@@ -1,0 +1,41 @@
+id,name_ar,name_en,category,price,cost
+oil1,زيت عباد الشمس 1 لتر,Sunflower Oil 1L,groceries,58,52
+oil2,زيت عباد الشمس 2 لتر,Sunflower Oil 2L,groceries,112,101
+sugar,سكر ابيض 1 كيلو,White Sugar 1kg,groceries,31,27
+rice,ارز مصري 1 كيلو,Egyptian Rice 1kg,groceries,36,31
+pasta,مكرونة 400 جرام,Pasta 400g,groceries,14,11.5
+tea,شاي ناعم 100 جرام,Black Tea 100g,groceries,38,32
+paste,صلصة طماطم 200 جرام,Tomato Paste 200g,groceries,18,14
+flour,دقيق 1 كيلو,Flour 1kg,groceries,18,15
+fava,فول معلب 400 جرام,Canned Fava Beans 400g,groceries,22,18
+lentil,عدس اصفر 500 جرام,Yellow Lentils 500g,groceries,29,24
+milkf,لبن كامل الدسم 1 لتر,Full Fat Milk 1L,dairy,38,33
+milkh,لبن نصف دسم 1 لتر,Half Fat Milk 1L,dairy,36,31
+yog1,زبادي طبيعي 105 جرام,Plain Yogurt 105g,dairy,9,7
+yog2,زبادي طبيعي 450 جرام,Plain Yogurt 450g,dairy,24,19
+feta,جبنة بيضاء 500 جرام,White Cheese 500g,dairy,68,57
+cream,قشطة 200 جرام,Cream 200g,dairy,29,23
+tri,جبنة مثلثات 8 قطع,Cheese Triangles 8pcs,dairy,20,16
+butter,زبدة 200 جرام,Butter 200g,dairy,70,60
+toast,توست ابيض,White Toast Bread,bakery,30,24
+cake,كيك فانيليا,Vanilla Cake,bakery,15,11
+croiss,كرواسون جبنة,Cheese Croissant,bakery,8,5.5
+tomato,طماطم 1 كيلو,Tomatoes 1kg,produce,22,16
+potato,بطاطس 1 كيلو,Potatoes 1kg,produce,18,13
+banana,موز 1 كيلو,Bananas 1kg,produce,35,27
+apple,تفاح 1 كيلو,Apples 1kg,produce,45,36
+cuc,خيار 1 كيلو,Cucumbers 1kg,produce,20,14
+onion,بصل 1 كيلو,Onions 1kg,produce,16,11
+chick,فراخ مجمدة 1 كيلو,Frozen Chicken 1kg,poultry,85,72
+mince,لحمة مفرومة 500 جرام,Minced Beef 500g,poultry,155,135
+water,مياه معدنية 1.5 لتر,Mineral Water 1.5L,beverages,6,4.5
+cola,مشروب غازي 1 لتر,Soft Drink 1L,beverages,17,14
+juice,عصير برتقال 1 لتر,Orange Juice 1L,beverages,24,19
+soda,مياه غازية 330 مل,Sparkling Water 330ml,beverages,9,7
+deterg,مسحوق غسيل 1 كيلو,Laundry Detergent 1kg,cleaning,60,49
+dish,سائل غسيل اطباق 500 مل,Dish Soap 500ml,cleaning,32,25
+tissue,مناديل ورقية,Paper Tissues,cleaning,22,17
+chips,شيبسي 50 جرام,Potato Chips 50g,snacks,10,7.5
+biscuit,بسكويت بالشوكولاتة,Chocolate Biscuits,snacks,12,9
+choco,الواح شوكولاتة,Chocolate Bar,snacks,15,11
+nuts,مكسرات مشكلة 200 جرام,Mixed Nuts 200g,snacks,48,38

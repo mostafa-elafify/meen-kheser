@@ -1,0 +1,540 @@
+order_id,date,branch,staff,product,type,amount
+40,2026-06-01,NSR,NSR-103,زبادي طبيعي ٤٥٠ جم,return,24
+88,2026-06-02,NSR,NSR-103,زبادي طبيعي ١٠٥ جم,return,36
+98,2026-06-03,MAN,MAN-102,بطاطس 1 كيلو,return,18
+99,2026-06-03,MAN,MAN-101,مناديل ورقية,return,44
+101,2026-06-03,MAN,MAN-103,مياه معدنية 1.5 لتر,return,18
+109,2026-06-03,MAN,MAN-101,سكر ابيض 1 كيلو,void_after_sale,62
+134,2026-06-03,NSR,NSR-102,جبنه بيضاء ٥٠٠ جم,return,136
+137,2026-06-03,NSR,NSR-102,شاي ناعم ١٠٠ جم,return,76
+190,2026-06-04,NSR,NSR-101,لبن كامل الدسم ١ ل,return,76
+213,2026-06-05,MAN,MAN-103,شيبسي 50 جرام,void_after_sale,20
+232,2026-06-05,TAN,TAN-101,PLAIN YOG. 450g,void_after_sale,23.28
+237,2026-06-05,TAN,TAN-104,MINCE BEE. 500g,return,465
+243,2026-06-05,TAN,TAN-104,TOMAT Paste 200g,return,18
+279,2026-06-06,MAN,MAN-102,مشروب غازي 1 لتر,wrong_item,51
+381,2026-06-07,TAN,TAN-102,TOMATO PASTE 200G,wrong_item,18
+386,2026-06-07,NSR,NSR-103,سائل غسيل اطباق ٥٠٠ مل,void_after_sale,64
+393,2026-06-07,NSR,NSR-104,دقيق ١ ك,wrong_item,36
+412,2026-06-08,MAN,MAN-104,طماطم 1 كيلو,wrong_item,66
+435,2026-06-08,TAN,TAN-102,BLACK TEA 100G,return,38
+452,2026-06-08,NSR,NSR-103,عصير برتقال ١ ل,return,24
+480,2026-06-09,MAN,MAN-101,فراخ مجمدة 1 كيلو,return,170
+491,2026-06-09,TAN,TAN-104,WHITE Sugar 1kg,wrong_item,31
+493,2026-06-09,TAN,TAN-103,FROZE CHI. 1kg,void_after_sale,85
+499,2026-06-09,NSR,NSR-103,شيبسي ٥٠ جم,wrong_item,10
+505,2026-06-09,NSR,NSR-102,لبن كامل الدسم ١ ل,return,38
+508,2026-06-09,NSR,NSR-101,مشروب غازي ١ ل,wrong_item,17
+515,2026-06-09,NSR,NSR-101,عصير برتقال ١ ل,wrong_item,48
+547,2026-06-10,TAN,TAN-103,CANNE FAV. Beans 400g,return,42.68
+604,2026-06-11,TAN,TAN-101,POTAT Chips 50g,wrong_item,30
+614,2026-06-11,NSR,NSR-103,لبن كامل الدسم ١ ل,void_after_sale,147.44
+618,2026-06-11,NSR,NSR-101,شيبسي ٥٠ جم,return,10
+631,2026-06-12,MAN,MAN-102,تفاح 1 كيلو,void_after_sale,45
+673,2026-06-12,TAN,TAN-101,BUTTE 200g,wrong_item,140
+709,2026-06-13,MAN,MAN-104,عصير برتقال 1 لتر,return,24
+726,2026-06-13,MAN,MAN-103,تفاح 1 كيلو,void_after_sale,135
+740,2026-06-13,TAN,TAN-101,PLAIN Yogurt 105g,wrong_item,27
+743,2026-06-13,TAN,TAN-103,WHITE Sugar 1kg,void_after_sale,62
+746,2026-06-13,TAN,TAN-102,CUCUMBERS 1KG,return,20
+803,2026-06-14,TAN,TAN-101,CHEES Croissant,void_after_sale,15.2
+821,2026-06-14,NSR,NSR-102,زبادي طبيعي ٤٥٠ جم,wrong_item,22.8
+875,2026-06-15,NSR,NSR-104,كيك فانيليا,void_after_sale,28.5
+883,2026-06-15,NSR,NSR-101,لبن نصف دسم ١ ل,wrong_item,72
+912,2026-06-16,TAN,TAN-103,BANANAS 1KG,void_after_sale,105
+941,2026-06-17,MAN,MAN-104,ارز مصري 1 كيلو,return,108
+1004,2026-06-18,MAN,MAN-102,مكرونة 400 جرام,wrong_item,28
+1009,2026-06-18,MAN,MAN-103,بطاطس 1 كيلو,return,18
+1017,2026-06-18,TAN,TAN-104,SUNFLOWER OIL 2L,void_after_sale,224
+1041,2026-06-18,NSR,NSR-104,زيت عباد الشمس ٢ ل,return,224
+1094,2026-06-19,NSR,NSR-101,خيار ١ ك,void_after_sale,36
+1095,2026-06-19,NSR,NSR-104,قشطه ٢٠٠ جم,wrong_item,58
+1096,2026-06-19,NSR,NSR-103,جبنه بيضاء ٥٠٠ جم,void_after_sale,68
+1101,2026-06-19,NSR,NSR-102,مكرونه ٤٠٠ جم,void_after_sale,56
+1147,2026-06-20,TAN,TAN-102,BANANAS 1KG,return,105
+1179,2026-06-20,NSR,NSR-104,كرواسون جبنه,return,8
+1207,2026-06-21,MAN,MAN-104,شيبسي 50 جرام,wrong_item,40
+1224,2026-06-21,TAN,TAN-102,DISH SOA. 500ml,void_after_sale,64
+1231,2026-06-21,TAN,TAN-103,POTAT 1kg,void_after_sale,36
+1262,2026-06-22,MAN,MAN-104,كرواسون جبنة,return,8
+1306,2026-06-22,NSR,NSR-104,بطاطس ١ ك,return,36
+1308,2026-06-22,NSR,NSR-104,عدس اصفر ٥٠٠ جم,return,58
+1321,2026-06-23,MAN,MAN-101,زيت عباد الشمس 2 لتر,return,112
+1324,2026-06-23,MAN,MAN-102,زيت عباد الشمس 1 لتر,void_after_sale,232
+1330,2026-06-23,TAN,TAN-104,BUTTE 200.,return,140
+1351,2026-06-23,NSR,NSR-101,ارز مصري ١ ك,void_after_sale,108
+1397,2026-06-24,NSR,NSR-104,مكرونه ٤٠٠ جم,wrong_item,56
+1480,2026-06-26,MAN,MAN-104,عدس اصفر 500 جرام,wrong_item,58
+1485,2026-06-26,MAN,MAN-102,تفاح 1 كيلو,wrong_item,90
+1490,2026-06-26,MAN,MAN-101,خيار 1 كيلو,return,20
+1513,2026-06-26,TAN,TAN-101,BLACK TEA. 100g,void_after_sale,38
+1522,2026-06-26,NSR,NSR-102,لبن نصف دسم ١ ل,return,36
+1540,2026-06-26,NSR,NSR-104,مكرونه ٤٠٠ جم,void_after_sale,14
+1561,2026-06-27,MAN,MAN-103,لبن كامل الدسم 1 لتر,wrong_item,76
+1618,2026-06-28,MAN,MAN-101,لبن كامل الدسم 1 لتر,wrong_item,114
+1664,2026-06-28,NSR,NSR-104,لبن كامل الدسم ١ ل,wrong_item,114
+1665,2026-06-28,NSR,NSR-101,بسكويت بالشوكولاته,return,12
+1669,2026-06-28,NSR,NSR-101,فول معلب ٤٠٠ جم,void_after_sale,22
+1700,2026-06-29,TAN,TAN-103,WHITE SUGAR 1KG,wrong_item,31
+1711,2026-06-29,TAN,TAN-104,MINER WAT. 1.5L,return,12
+1730,2026-06-30,MAN,MAN-104,سكر ابيض 1 كيلو,return,124
+1756,2026-06-30,TAN,TAN-103,PASTA 400.,wrong_item,56
+1770,2026-06-30,NSR,NSR-104,زبادي طبيعي ١٠٥ جم,void_after_sale,36
+1770,2026-06-30,NSR,NSR-104,تفاح ١ ك,return,135
+1794,2026-07-01,TAN,TAN-103,EGYPTIAN RICE 1KG,return,108
+1840,2026-07-02,MAN,MAN-103,توست ابيض,void_after_sale,120
+1852,2026-07-02,TAN,TAN-103,WHITE SUGAR 1KG,return,124
+1890,2026-07-03,MAN,MAN-102,مكرونة 400 جرام,return,42
+1900,2026-07-03,MAN,MAN-102,شيبسي 50 جرام,return,10
+1940,2026-07-03,NSR,NSR-101,جبنه بيضاء ٥٠٠ جم,return,136
+1989,2026-07-04,TAN,TAN-104,DISH SOAP 500ML,wrong_item,64
+1997,2026-07-04,NSR,NSR-101,زيت عباد الشمس ١ ل,wrong_item,58
+2004,2026-07-04,NSR,NSR-102,بطاطس ١ ك,void_after_sale,18
+2005,2026-07-04,NSR,NSR-103,بطاطس ١ ك,wrong_item,18
+2087,2026-07-06,MAN,MAN-104,زبادي طبيعي 105 جرام,wrong_item,32.4
+2153,2026-07-07,TAN,TAN-102,CANNE FAV. Beans 400g,void_after_sale,44
+2176,2026-07-07,NSR,NSR-102,موز ١ ك,void_after_sale,70
+2215,2026-07-08,TAN,TAN-103,PAPER TISSUES,return,44
+2277,2026-07-09,NSR,NSR-104,طماطم ١ ك,return,66
+2370,2026-07-10,NSR,NSR-101,جبنه بيضاء ٥٠٠ جم,return,68
+2383,2026-07-11,MAN,MAN-103,ارز مصري 1 كيلو,void_after_sale,144
+2414,2026-07-11,TAN,TAN-101,SOFT DRINK 1L,void_after_sale,51
+2415,2026-07-11,TAN,TAN-101,POTAT Chips 50g,wrong_item,30
+2431,2026-07-11,NSR,NSR-103,قشطه ٢٠٠ جم,void_after_sale,58
+2470,2026-07-12,TAN,TAN-103,FROZEN CHICKEN 1KG,return,170
+2479,2026-07-12,TAN,TAN-104,VANILLA CAKE,void_after_sale,30
+2505,2026-07-12,NSR,NSR-102,زبادي طبيعي ٤٥٠ جم,wrong_item,24
+2545,2026-07-13,NSR,NSR-104,صلصه طماطم ٢٠٠ جم,return,18
+2645,2026-07-15,NSR,NSR-104,لبن كامل الدسم ١ ل,void_after_sale,38
+2696,2026-07-16,TAN,TAN-103,CHOCO BIS.,void_after_sale,24
+2739,2026-07-17,MAN,MAN-101,لبن كامل الدسم 1 لتر,void_after_sale,114
+2763,2026-07-17,NSR,NSR-102,فول معلب ٤٠٠ جم,void_after_sale,22
+2796,2026-07-18,MAN,MAN-103,توست ابيض,void_after_sale,30
+2833,2026-07-18,NSR,NSR-102,مكرونه ٤٠٠ جم,wrong_item,14
+2918,2026-07-19,NSR,NSR-102,زبادي طبيعي ١٠٥ جم,wrong_item,9
+2937,2026-07-20,MAN,MAN-104,عصير برتقال 1 لتر,return,48
+2937,2026-07-20,MAN,MAN-104,مسحوق غسيل 1 كيلو,return,120
+2976,2026-07-20,NSR,NSR-103,طماطم ١ ك,return,22
+2990,2026-07-21,MAN,MAN-102,لبن نصف دسم 1 لتر,void_after_sale,72
+3000,2026-07-21,TAN,TAN-103,ONION 1KG.,void_after_sale,48
+3023,2026-07-21,NSR,NSR-102,بطاطس ١ ك,return,18
+3068,2026-07-22,NSR,NSR-102,ارز مصري ١ ك,return,144
+3091,2026-07-23,MAN,MAN-103,لبن نصف دسم 1 لتر,return,36
+3092,2026-07-23,MAN,MAN-101,مشروب غازي 1 لتر,wrong_item,34
+3139,2026-07-24,MAN,MAN-101,مياه معدنية 1.5 لتر,wrong_item,18
+3152,2026-07-24,MAN,MAN-102,زبادي طبيعي 105 جرام,void_after_sale,18
+3235,2026-07-25,MAN,MAN-101,توست ابيض,return,30
+3344,2026-07-26,NSR,NSR-101,الواح شوكولاته,void_after_sale,30
+3399,2026-07-27,NSR,NSR-102,زيت عباد الشمس ١ ل,void_after_sale,232
+3402,2026-07-27,NSR,NSR-104,الواح شوكولاته,wrong_item,15
+3403,2026-07-27,NSR,NSR-103,سكر ابيض ١ ك,wrong_item,60.14
+3408,2026-07-27,NSR,NSR-101,زبادي طبيعي ١٠٥ جم,return,27
+3453,2026-07-28,NSR,NSR-103,شيبسي ٥٠ جم,return,40
+3477,2026-07-29,MAN,MAN-101,ارز مصري 1 كيلو,wrong_item,36
+3501,2026-07-29,NSR,NSR-103,طماطم ١ ك,void_after_sale,66
+3516,2026-07-30,MAN,MAN-103,لبن كامل الدسم 1 لتر,return,114
+3543,2026-07-30,TAN,TAN-101,POTATOES 1KG,return,18
+3555,2026-07-30,NSR,NSR-103,مياه معدنيه ١.٥ ل,return,12
+3564,2026-07-30,NSR,NSR-103,مشروب غازي ١ ل,wrong_item,17
+3572,2026-07-31,MAN,MAN-101,فول معلب 400 جرام,wrong_item,22
+3585,2026-07-31,MAN,MAN-104,سكر ابيض 1 كيلو,void_after_sale,93
+3666,2026-08-01,MAN,MAN-102,شيبسي 50 جرام,wrong_item,10
+3699,2026-08-01,NSR,NSR-101,ارز مصري ١ ك,return,144
+3717,2026-08-02,MAN,MAN-103,مشروب غازي 1 لتر,return,61.2
+3734,2026-08-02,MAN,MAN-102,مكرونة 400 جرام,wrong_item,56
+3757,2026-08-02,TAN,TAN-103,SOFT DRINK 1L,void_after_sale,17
+3789,2026-08-03,MAN,MAN-103,بطاطس 1 كيلو,wrong_item,18
+3800,2026-08-03,MAN,MAN-103,بطاطس 1 كيلو,return,18
+3845,2026-08-04,MAN,MAN-103,فراخ مجمدة 1 كيلو,return,170
+3931,2026-08-06,MAN,MAN-101,لبن نصف دسم 1 لتر,void_after_sale,36
+3947,2026-08-06,MAN,MAN-101,مكرونة 400 جرام,return,56
+3974,2026-08-06,NSR,NSR-103,فراخ مجمده ١ ك,return,85
+4008,2026-08-07,MAN,MAN-101,زيت عباد الشمس 2 لتر,wrong_item,224
+4009,2026-08-07,MAN,MAN-102,سائل غسيل اطباق 500 مل,wrong_item,32
+4159,2026-08-09,TAN,TAN-102,WHITE SUGAR 1KG,void_after_sale,124
+4198,2026-08-09,NSR,NSR-101,لحمه مفرومه ٥٠٠ جم,return,310
+4231,2026-08-10,TAN,TAN-103,MINERAL WATER 1.5L,void_after_sale,24
+4240,2026-08-10,NSR,NSR-104,مسحوق غسيل ١ ك,void_after_sale,120
+4249,2026-08-10,NSR,NSR-101,لبن كامل الدسم ١ ل,wrong_item,76
+4276,2026-08-11,TAN,TAN-101,SUNFLOWER OIL 2L,wrong_item,224
+4279,2026-08-11,TAN,TAN-101,POTATOES 1KG,wrong_item,18
+4291,2026-08-11,NSR,NSR-101,جبنه مثلثات ٨ قطع,void_after_sale,20
+4297,2026-08-11,NSR,NSR-104,لبن كامل الدسم ١ ل,wrong_item,38
+4301,2026-08-11,NSR,NSR-103,مسحوق غسيل ١ ك,wrong_item,120
+4302,2026-08-11,NSR,NSR-101,مياه معدنيه ١.٥ ل,wrong_item,22.8
+4332,2026-08-12,TAN,TAN-101,SUNFL Oil 2L,wrong_item,224
+4401,2026-08-13,NSR,NSR-102,بسكويت بالشوكولاته,return,12
+4426,2026-08-14,MAN,MAN-104,زيت عباد الشمس 1 لتر,void_after_sale,174
+4438,2026-08-14,MAN,MAN-101,بطاطس 1 كيلو,return,18
+4473,2026-08-14,NSR,NSR-101,كرواسون جبنه,wrong_item,16
+4511,2026-08-15,MAN,MAN-104,ارز مصري 1 كيلو,return,72
+4535,2026-08-15,TAN,TAN-104,WHITE TOAST BREAD,wrong_item,90
+4548,2026-08-15,NSR,NSR-104,زيت عباد الشمس ١ ل,return,116
+4552,2026-08-15,NSR,NSR-102,ارز مصري ١ ك,return,144
+4570,2026-08-16,MAN,MAN-104,بصل 1 كيلو,void_after_sale,16
+4643,2026-08-17,MAN,MAN-101,مشروب غازي 1 لتر,return,17
+4650,2026-08-17,TAN,TAN-104,WHITE CHEESE 500G,return,68
+4677,2026-08-17,NSR,NSR-101,زبادي طبيعي ٤٥٠ جم,wrong_item,48
+4691,2026-08-18,MAN,MAN-103,سائل غسيل اطباق 500 مل,wrong_item,32
+4698,2026-08-18,TAN,TAN-103,FLOUR 1KG,wrong_item,18
+4704,2026-08-18,TAN,TAN-103,HALF FAT MILK 1L,return,36
+4705,2026-08-18,TAN,TAN-101,TOMAT 1kg,void_after_sale,66
+4741,2026-08-19,MAN,MAN-103,بسكويت بالشوكولاتة,return,24
+4746,2026-08-19,MAN,MAN-104,مياه معدنية 1.5 لتر,wrong_item,12
+4780,2026-08-19,NSR,NSR-103,خيار ١ ك,void_after_sale,60
+4787,2026-08-19,NSR,NSR-104,بسكويت بالشوكولاته,return,10.8
+4820,2026-08-20,TAN,TAN-101,TOMAT 1KG.,wrong_item,21.34
+4837,2026-08-20,NSR,NSR-101,فراخ مجمده ١ ك,wrong_item,85
+4923,2026-08-21,NSR,NSR-104,تفاح ١ ك,void_after_sale,45
+4931,2026-08-22,MAN,MAN-101,عصير برتقال 1 لتر,void_after_sale,24
+4938,2026-08-22,MAN,MAN-104,مياه معدنية 1.5 لتر,return,6
+4944,2026-08-22,TAN,TAN-101,SUNFL OIL. 1LTR,void_after_sale,58
+5002,2026-08-23,MAN,MAN-101,لبن كامل الدسم 1 لتر,return,114
+5038,2026-08-23,NSR,NSR-104,طماطم ١ ك,return,44
+5114,2026-08-25,MAN,MAN-103,شيبسي 50 جرام,return,40
+5136,2026-08-25,TAN,TAN-104,FULL FAT. Milk 1LTR,wrong_item,114
+5143,2026-08-25,NSR,NSR-101,بصل ١ ك,wrong_item,48
+5203,2026-08-26,NSR,NSR-104,بسكويت بالشوكولاته,void_after_sale,12
+5203,2026-08-26,NSR,NSR-104,صلصه طماطم ٢٠٠ جم,return,18
+5236,2026-08-27,TAN,TAN-102,LAUNDRY DETERGENT 1KG,return,120
+5238,2026-08-27,TAN,TAN-101,SUNFL OIL. 1LTR,void_after_sale,208.8
+5250,2026-08-27,NSR,NSR-101,زبادي طبيعي ٤٥٠ جم,return,48
+5280,2026-08-28,MAN,MAN-101,زيت عباد الشمس 2 لتر,wrong_item,224
+5298,2026-08-28,TAN,TAN-103,PASTA 400G,wrong_item,56
+5333,2026-08-28,NSR,NSR-102,مياه معدنيه ١.٥ ل,wrong_item,18
+5341,2026-08-29,MAN,MAN-102,مناديل ورقية,return,44
+5342,2026-08-29,MAN,MAN-103,زيت عباد الشمس 1 لتر,void_after_sale,116
+5372,2026-08-29,TAN,TAN-102,FULL FAT. Milk 1LTR,void_after_sale,76
+5524,2026-09-01,MAN,MAN-104,خيار 1 كيلو,wrong_item,60
+5524,2026-09-01,MAN,MAN-104,زيت عباد الشمس 1 لتر,return,208.8
+5535,2026-09-01,MAN,MAN-102,بسكويت بالشوكولاتة,return,12
+5536,2026-09-01,MAN,MAN-103,عصير برتقال 1 لتر,return,24
+5580,2026-09-02,MAN,MAN-104,جبنة بيضاء 500 جرام,wrong_item,136
+5580,2026-09-02,MAN,MAN-104,بطاطس 1 كيلو,wrong_item,18
+5590,2026-09-02,MAN,MAN-104,سائل غسيل اطباق 500 مل,void_after_sale,32
+5591,2026-09-02,MAN,MAN-104,زبادي طبيعي 105 جرام,wrong_item,18
+5608,2026-09-02,TAN,TAN-104,WHITE TOAST BREAD,wrong_item,120
+5610,2026-09-02,NSR,NSR-103,لبن نصف دسم ١ ل,return,36
+5615,2026-09-02,NSR,NSR-102,زيت عباد الشمس ١ ل,return,153.12
+5632,2026-09-03,MAN,MAN-104,بسكويت بالشوكولاتة,wrong_item,24
+5648,2026-09-03,MAN,MAN-104,بسكويت بالشوكولاتة,wrong_item,24
+5693,2026-09-04,MAN,MAN-104,مناديل ورقية,wrong_item,44
+5700,2026-09-04,MAN,MAN-104,طماطم 1 كيلو,wrong_item,22
+5705,2026-09-04,MAN,MAN-104,بطاطس 1 كيلو,wrong_item,54
+5743,2026-09-04,NSR,NSR-102,بصل ١ ك,return,16
+5784,2026-09-05,MAN,MAN-102,سكر ابيض 1 كيلو,void_after_sale,62
+5785,2026-09-05,MAN,MAN-104,مشروب غازي 1 لتر,wrong_item,17
+5829,2026-09-05,NSR,NSR-101,مياه معدنيه ١.٥ ل,wrong_item,18
+5840,2026-09-06,MAN,MAN-104,زبادي طبيعي 105 جرام,wrong_item,27
+5841,2026-09-06,MAN,MAN-104,شيبسي 50 جرام,void_after_sale,27
+5841,2026-09-06,MAN,MAN-104,شاي ناعم 100 جرام,wrong_item,38
+5852,2026-09-06,MAN,MAN-102,زيت عباد الشمس 1 لتر,return,58
+5853,2026-09-06,TAN,TAN-102,FROZE CHI. 1kg,return,85
+5858,2026-09-06,TAN,TAN-101,WHITE SUG. 1kg,return,62
+5858,2026-09-06,TAN,TAN-101,FULL FAT. Milk 1LTR,void_after_sale,38
+5876,2026-09-06,NSR,NSR-104,خيار ١ ك,wrong_item,60
+5881,2026-09-06,NSR,NSR-102,بسكويت بالشوكولاته,void_after_sale,11.4
+5888,2026-09-06,NSR,NSR-102,زيت عباد الشمس ١ ل,void_after_sale,208.8
+5962,2026-09-08,MAN,MAN-104,طماطم 1 كيلو,wrong_item,44
+5968,2026-09-08,TAN,TAN-102,FLOUR 1KG.,void_after_sale,18
+5972,2026-09-08,TAN,TAN-103,CHOCO Bar,wrong_item,15
+6028,2026-09-09,TAN,TAN-103,TOMAT 1kg,return,66
+6030,2026-09-09,TAN,TAN-101,SPARK WAT. 330ml,void_after_sale,18
+6044,2026-09-09,NSR,NSR-104,مياه معدنيه ١.٥ ل,void_after_sale,18
+6083,2026-09-10,TAN,TAN-103,DISH SOA. 500ml,return,31.04
+6099,2026-09-10,NSR,NSR-101,سكر ابيض ١ ك,void_after_sale,93
+6113,2026-09-10,NSR,NSR-103,قشطه ٢٠٠ جم,wrong_item,58
+6119,2026-09-11,MAN,MAN-104,سائل غسيل اطباق 500 مل,return,32
+6125,2026-09-11,MAN,MAN-104,بطاطس 1 كيلو,void_after_sale,18
+6131,2026-09-11,MAN,MAN-104,بصل 1 كيلو,return,48
+6134,2026-09-11,MAN,MAN-104,خيار 1 كيلو,return,60
+6136,2026-09-11,MAN,MAN-103,تفاح 1 كيلو,return,45
+6154,2026-09-11,TAN,TAN-102,FULL FAT MILK 1L,return,152
+6203,2026-09-12,MAN,MAN-104,زبدة 200 جرام,wrong_item,66.5
+6205,2026-09-12,MAN,MAN-102,مسحوق غسيل 1 كيلو,wrong_item,120
+6208,2026-09-12,MAN,MAN-104,مياه معدنية 1.5 لتر,void_after_sale,24
+6215,2026-09-12,TAN,TAN-104,MINER Water 1.5L,void_after_sale,18
+6223,2026-09-12,TAN,TAN-103,LAUNDRY DETERGENT 1KG,void_after_sale,120
+6241,2026-09-12,NSR,NSR-104,زبادي طبيعي ٤٥٠ جم,return,48
+6271,2026-09-13,MAN,MAN-102,مشروب غازي 1 لتر,void_after_sale,34
+6291,2026-09-13,TAN,TAN-104,FROZEN CHICKEN 1KG,return,170
+6303,2026-09-13,TAN,TAN-103,MINER WAT. 1.5L,return,24
+6348,2026-09-14,TAN,TAN-104,SUNFLOWER OIL 1L,return,156.6
+6372,2026-09-14,NSR,NSR-102,سكر ابيض ١ ك,wrong_item,31
+6374,2026-09-14,NSR,NSR-104,خيار ١ ك,void_after_sale,60
+6385,2026-09-15,MAN,MAN-103,مكسرات مشكلة 200 جرام,wrong_item,96
+6428,2026-09-16,MAN,MAN-104,خيار 1 كيلو,wrong_item,20
+6432,2026-09-16,MAN,MAN-104,بسكويت بالشوكولاتة,wrong_item,10.8
+6437,2026-09-16,MAN,MAN-104,توست ابيض,wrong_item,60
+6437,2026-09-16,MAN,MAN-104,زيت عباد الشمس 1 لتر,wrong_item,104.4
+6443,2026-09-16,MAN,MAN-104,فول معلب 400 جرام,wrong_item,22
+6480,2026-09-16,NSR,NSR-102,لبن كامل الدسم ١ ل,wrong_item,152
+6495,2026-09-17,MAN,MAN-104,كيك فانيليا,void_after_sale,30
+6495,2026-09-17,MAN,MAN-104,شيبسي 50 جرام,void_after_sale,10
+6525,2026-09-17,NSR,NSR-104,مياه معدنيه ١.٥ ل,return,6
+6527,2026-09-17,NSR,NSR-101,فول معلب ٤٠٠ جم,wrong_item,44
+6537,2026-09-18,MAN,MAN-103,سكر ابيض 1 كيلو,void_after_sale,124
+6538,2026-09-18,MAN,MAN-104,طماطم 1 كيلو,wrong_item,66
+6542,2026-09-18,MAN,MAN-104,فراخ مجمدة 1 كيلو,wrong_item,170
+6587,2026-09-18,NSR,NSR-104,فراخ مجمده ١ ك,void_after_sale,85
+6591,2026-09-18,NSR,NSR-101,بصل ١ ك,return,32
+6610,2026-09-19,MAN,MAN-104,زبادي طبيعي 450 جرام,wrong_item,48
+6610,2026-09-19,MAN,MAN-104,سكر ابيض 1 كيلو,wrong_item,93
+6614,2026-09-19,MAN,MAN-104,عصير برتقال 1 لتر,wrong_item,24
+6668,2026-09-19,NSR,NSR-101,جبنه مثلثات ٨ قطع,return,20
+6686,2026-09-20,MAN,MAN-101,عصير برتقال 1 لتر,wrong_item,24
+6701,2026-09-20,TAN,TAN-101,PLAIN Yogurt 450g,void_after_sale,24
+6725,2026-09-20,NSR,NSR-101,بطاطس ١ ك,return,18
+6756,2026-09-21,MAN,MAN-103,كرواسون جبنة,wrong_item,8
+6757,2026-09-21,MAN,MAN-104,لبن كامل الدسم 1 لتر,wrong_item,152
+6796,2026-09-22,MAN,MAN-104,ارز مصري 1 كيلو,wrong_item,144
+6853,2026-09-23,MAN,MAN-104,بصل 1 كيلو,void_after_sale,16
+6853,2026-09-23,MAN,MAN-104,لبن كامل الدسم 1 لتر,void_after_sale,72.2
+6907,2026-09-24,MAN,MAN-104,سكر ابيض 1 كيلو,void_after_sale,93
+6910,2026-09-24,MAN,MAN-104,مشروب غازي 1 لتر,void_after_sale,17
+6937,2026-09-24,NSR,NSR-101,زيت عباد الشمس ١ ل,void_after_sale,204.16
+6970,2026-09-25,MAN,MAN-104,ارز مصري 1 كيلو,wrong_item,72
+6972,2026-09-25,MAN,MAN-104,لبن نصف دسم 1 لتر,wrong_item,36
+6999,2026-09-25,NSR,NSR-101,زبادي طبيعي ١٠٥ جم,wrong_item,27
+7011,2026-09-25,NSR,NSR-102,موز ١ ك,return,33.25
+7051,2026-09-26,TAN,TAN-104,TOMATOES 1KG,void_after_sale,22
+7077,2026-09-26,NSR,NSR-101,مناديل ورقيه,wrong_item,22
+7088,2026-09-27,MAN,MAN-102,زبادي طبيعي 450 جرام,return,48
+7096,2026-09-27,MAN,MAN-104,لبن كامل الدسم 1 لتر,void_after_sale,38
+7102,2026-09-27,MAN,MAN-104,موز 1 كيلو,wrong_item,70
+7129,2026-09-27,NSR,NSR-103,مياه معدنيه ١.٥ ل,wrong_item,6
+7138,2026-09-27,NSR,NSR-101,لبن كامل الدسم ١ ل,void_after_sale,76
+7166,2026-09-28,MAN,MAN-103,خيار 1 كيلو,return,40
+7179,2026-09-28,TAN,TAN-104,ORANG JUI. 1LTR,return,48
+7202,2026-09-28,NSR,NSR-104,توست ابيض,return,120
+7211,2026-09-29,MAN,MAN-104,بصل 1 كيلو,return,48
+7215,2026-09-29,MAN,MAN-104,زيت عباد الشمس 1 لتر,wrong_item,232
+7257,2026-09-30,MAN,MAN-104,فول معلب 400 جرام,void_after_sale,44
+7262,2026-09-30,MAN,MAN-104,سكر ابيض 1 كيلو,wrong_item,62
+7279,2026-09-30,TAN,TAN-102,CHEES CRO.,wrong_item,16
+7279,2026-09-30,TAN,TAN-102,APPLE 1KG.,void_after_sale,90
+7288,2026-09-30,NSR,NSR-103,مشروب غازي ١ ل,wrong_item,34
+7296,2026-09-30,NSR,NSR-103,كرواسون جبنه,wrong_item,8
+7312,2026-10-01,MAN,MAN-101,شيبسي 50 جرام,wrong_item,10
+7331,2026-10-01,TAN,TAN-102,CHOCO Bar,wrong_item,15
+7347,2026-10-01,NSR,NSR-101,مياه معدنيه ١.٥ ل,return,24
+7361,2026-10-02,MAN,MAN-104,مسحوق غسيل 1 كيلو,wrong_item,60
+7380,2026-10-02,MAN,MAN-104,سائل غسيل اطباق 500 مل,return,64
+7381,2026-10-02,MAN,MAN-104,بطاطس 1 كيلو,wrong_item,54
+7384,2026-10-02,TAN,TAN-101,SUNFL OIL. 1LTR,return,52.2
+7407,2026-10-02,NSR,NSR-104,جبنه بيضاء ٥٠٠ جم,void_after_sale,68
+7433,2026-10-03,MAN,MAN-104,مكرونة 400 جرام,wrong_item,28
+7433,2026-10-03,MAN,MAN-104,جبنة بيضاء 500 جرام,void_after_sale,136
+7440,2026-10-03,MAN,MAN-103,الواح شوكولاتة,void_after_sale,30
+7476,2026-10-03,NSR,NSR-103,كيك فانيليا,wrong_item,15
+7504,2026-10-04,MAN,MAN-104,مياه معدنية 1.5 لتر,return,18
+7514,2026-10-04,MAN,MAN-104,دقيق 1 كيلو,return,36
+7514,2026-10-04,MAN,MAN-104,توست ابيض,void_after_sale,27
+7514,2026-10-04,MAN,MAN-104,كرواسون جبنة,wrong_item,16
+7526,2026-10-04,TAN,TAN-104,PAPER TISSUES,wrong_item,44
+7530,2026-10-04,TAN,TAN-104,SUNFL Oil 1LTR,return,208.8
+7543,2026-10-04,NSR,NSR-103,دقيق ١ ك,return,18
+7571,2026-10-05,MAN,MAN-101,سكر ابيض 1 كيلو,void_after_sale,62
+7577,2026-10-05,MAN,MAN-102,شيبسي 50 جرام,return,30
+7578,2026-10-05,MAN,MAN-104,توست ابيض,return,90
+7583,2026-10-05,MAN,MAN-103,مياه معدنية 1.5 لتر,wrong_item,6
+7589,2026-10-05,TAN,TAN-103,PASTA 400G,void_after_sale,14
+7589,2026-10-05,TAN,TAN-103,CUCUMBERS 1KG,wrong_item,40
+7615,2026-10-06,MAN,MAN-104,خيار 1 كيلو,wrong_item,40
+7631,2026-10-06,MAN,MAN-104,سكر ابيض 1 كيلو,wrong_item,31
+7632,2026-10-06,MAN,MAN-104,جبنة مثلثات 8 قطع,void_after_sale,20
+7638,2026-10-06,TAN,TAN-101,SOFT DRI. 1LTR,wrong_item,30.6
+7649,2026-10-06,NSR,NSR-104,مياه غازيه ٣٣٠ مل,wrong_item,9
+7656,2026-10-06,NSR,NSR-104,موز ١ ك,return,105
+7657,2026-10-06,NSR,NSR-101,شاي ناعم ١٠٠ جم,wrong_item,38
+7670,2026-10-07,MAN,MAN-101,مشروب غازي 1 لتر,void_after_sale,34
+7672,2026-10-07,MAN,MAN-104,صلصة طماطم 200 جرام,return,36
+7679,2026-10-07,TAN,TAN-101,CREAM 200.,wrong_item,29
+7701,2026-10-07,NSR,NSR-102,مياه معدنيه ١.٥ ل,return,12
+7722,2026-10-08,MAN,MAN-104,زبادي طبيعي 105 جرام,wrong_item,9
+7724,2026-10-08,MAN,MAN-104,زيت عباد الشمس 1 لتر,wrong_item,204.16
+7725,2026-10-08,MAN,MAN-101,خيار 1 كيلو,wrong_item,20
+7763,2026-10-08,NSR,NSR-102,مكرونه ٤٠٠ جم,return,14
+7776,2026-10-09,MAN,MAN-104,كيك فانيليا,wrong_item,15
+7784,2026-10-09,MAN,MAN-104,مشروب غازي 1 لتر,void_after_sale,68
+7836,2026-10-10,MAN,MAN-104,لبن نصف دسم 1 لتر,wrong_item,72
+7837,2026-10-10,MAN,MAN-104,فول معلب 400 جرام,return,44
+7840,2026-10-10,MAN,MAN-104,صلصة طماطم 200 جرام,void_after_sale,36
+7846,2026-10-10,MAN,MAN-103,مناديل ورقية,return,22
+7863,2026-10-10,TAN,TAN-104,WHITE Sugar 1kg,wrong_item,62
+7874,2026-10-10,NSR,NSR-103,دقيق ١ ك,return,18
+7899,2026-10-11,MAN,MAN-103,توست ابيض,wrong_item,60
+7904,2026-10-11,MAN,MAN-103,مناديل ورقية,return,22
+7955,2026-10-11,NSR,NSR-102,زيت عباد الشمس ١ ل,return,153.12
+7958,2026-10-11,NSR,NSR-104,بصل ١ ك,return,32
+7973,2026-10-12,MAN,MAN-103,سكر ابيض 1 كيلو,return,62
+8007,2026-10-12,NSR,NSR-101,سائل غسيل اطباق ٥٠٠ مل,void_after_sale,64
+8062,2026-10-13,NSR,NSR-101,جبنه مثلثات ٨ قطع,return,40
+8068,2026-10-14,MAN,MAN-104,ارز مصري 1 كيلو,wrong_item,36
+8075,2026-10-14,MAN,MAN-103,زبادي طبيعي 105 جرام,return,18
+8076,2026-10-14,MAN,MAN-101,كيك فانيليا,return,15
+8109,2026-10-14,NSR,NSR-101,طماطم ١ ك,return,44
+8135,2026-10-15,MAN,MAN-104,زبادي طبيعي 105 جرام,void_after_sale,36
+8178,2026-10-15,NSR,NSR-104,بطاطس ١ ك,wrong_item,36
+8252,2026-10-17,MAN,MAN-104,بسكويت بالشوكولاتة,void_after_sale,24
+8271,2026-10-17,MAN,MAN-104,لبن كامل الدسم 1 لتر,wrong_item,152
+8272,2026-10-17,MAN,MAN-101,كرواسون جبنة,wrong_item,8
+8283,2026-10-17,TAN,TAN-104,FULL FAT MILK 1L,return,76
+8332,2026-10-18,MAN,MAN-103,مكرونة 400 جرام,void_after_sale,42
+8334,2026-10-18,MAN,MAN-104,زبدة 200 جرام,void_after_sale,70
+8357,2026-10-18,TAN,TAN-102,WHITE TOAST BREAD,void_after_sale,90
+8368,2026-10-18,NSR,NSR-103,زبادي طبيعي ١٠٥ جم,return,36
+8376,2026-10-18,NSR,NSR-103,دقيق ١ ك,return,18
+8387,2026-10-19,MAN,MAN-104,مكرونة 400 جرام,wrong_item,56
+8453,2026-10-20,TAN,TAN-102,PASTA 400.,wrong_item,28
+8492,2026-10-21,MAN,MAN-101,لحمة مفرومة 500 جرام,return,310
+8532,2026-10-22,MAN,MAN-102,زبدة 200 جرام,return,70
+8574,2026-10-22,NSR,NSR-102,جبنه بيضاء ٥٠٠ جم,return,136
+8579,2026-10-22,NSR,NSR-103,مناديل ورقيه,void_after_sale,44
+8601,2026-10-23,MAN,MAN-104,بسكويت بالشوكولاتة,wrong_item,12
+8601,2026-10-23,MAN,MAN-104,قشطة 200 جرام,void_after_sale,58
+8609,2026-10-23,MAN,MAN-104,صلصة طماطم 200 جرام,return,18
+8610,2026-10-23,MAN,MAN-102,شيبسي 50 جرام,return,9.5
+8636,2026-10-23,NSR,NSR-101,شيبسي ٥٠ جم,return,10
+8636,2026-10-23,NSR,NSR-101,الواح شوكولاته,return,15
+8641,2026-10-23,NSR,NSR-103,طماطم ١ ك,wrong_item,22
+8652,2026-10-23,NSR,NSR-104,مكرونه ٤٠٠ جم,void_after_sale,56
+8669,2026-10-24,MAN,MAN-103,مشروب غازي 1 لتر,wrong_item,34
+8690,2026-10-24,TAN,TAN-101,PAPER TISSUES,wrong_item,22
+8691,2026-10-24,TAN,TAN-104,CHEES TRI. 8pcs,wrong_item,20
+8705,2026-10-24,NSR,NSR-104,زبادي طبيعي ١٠٥ جم,wrong_item,18
+8718,2026-10-24,NSR,NSR-101,ارز مصري ١ ك,return,108
+8744,2026-10-25,MAN,MAN-104,بطاطس 1 كيلو,wrong_item,36
+8752,2026-10-25,TAN,TAN-101,PLAIN YOGURT 105G,return,25.65
+8778,2026-10-25,NSR,NSR-101,موز ١ ك,return,105
+8785,2026-10-25,NSR,NSR-101,شاي ناعم ١٠٠ جم,void_after_sale,38
+8788,2026-10-26,MAN,MAN-104,زبادي طبيعي 105 جرام,wrong_item,18
+8808,2026-10-26,TAN,TAN-101,PLAIN YOGURT 105G,wrong_item,36
+8849,2026-10-27,MAN,MAN-104,مشروب غازي 1 لتر,wrong_item,34
+8851,2026-10-27,MAN,MAN-101,سكر ابيض 1 كيلو,return,31
+8899,2026-10-28,MAN,MAN-104,خيار 1 كيلو,wrong_item,20
+8899,2026-10-28,MAN,MAN-104,جبنة بيضاء 500 جرام,wrong_item,61.2
+8905,2026-10-28,TAN,TAN-101,SOFT DRI. 1LTR,return,17
+8907,2026-10-28,TAN,TAN-101,BANANAS 1KG,wrong_item,105
+8999,2026-10-30,MAN,MAN-104,ارز مصري 1 كيلو,wrong_item,72
+9002,2026-10-30,MAN,MAN-102,مشروب غازي 1 لتر,return,68
+9003,2026-10-30,MAN,MAN-104,مكرونة 400 جرام,wrong_item,28
+9007,2026-10-30,MAN,MAN-103,بصل 1 كيلو,wrong_item,32
+9009,2026-10-30,MAN,MAN-102,زيت عباد الشمس 1 لتر,return,174
+9033,2026-10-30,NSR,NSR-104,بصل ١ ك,return,16
+9035,2026-10-30,NSR,NSR-101,توست ابيض,wrong_item,87.3
+9037,2026-10-30,NSR,NSR-103,لبن كامل الدسم ١ ل,void_after_sale,76
+9039,2026-10-30,NSR,NSR-103,بطاطس ١ ك,return,36
+9049,2026-10-30,NSR,NSR-104,خيار ١ ك,void_after_sale,40
+9067,2026-10-31,MAN,MAN-101,سكر ابيض 1 كيلو,wrong_item,124
+9069,2026-10-31,MAN,MAN-104,موز 1 كيلو,return,35
+9071,2026-10-31,MAN,MAN-104,تفاح 1 كيلو,void_after_sale,90
+9105,2026-10-31,NSR,NSR-104,توست ابيض,return,90
+9114,2026-10-31,NSR,NSR-102,شاي ناعم ١٠٠ جم,wrong_item,38
+9117,2026-10-31,NSR,NSR-101,كرواسون جبنه,void_after_sale,7.6
+9125,2026-11-01,MAN,MAN-104,دقيق 1 كيلو,wrong_item,18
+9133,2026-11-01,MAN,MAN-104,فراخ مجمدة 1 كيلو,void_after_sale,255
+9142,2026-11-01,MAN,MAN-104,مشروب غازي 1 لتر,wrong_item,34
+9204,2026-11-02,TAN,TAN-101,CHOCOLATE BAR,wrong_item,30
+9206,2026-11-02,TAN,TAN-103,BLACK Tea 100g,void_after_sale,38
+9213,2026-11-02,TAN,TAN-104,WHITE SUG. 1kg,wrong_item,62
+9246,2026-11-03,MAN,MAN-104,فراخ مجمدة 1 كيلو,wrong_item,82.45
+9265,2026-11-03,NSR,NSR-101,مشروب غازي ١ ل,return,34
+9270,2026-11-03,NSR,NSR-104,كرواسون جبنه,void_after_sale,8
+9287,2026-11-04,MAN,MAN-104,بطاطس 1 كيلو,void_after_sale,36
+9291,2026-11-04,MAN,MAN-104,مياه معدنية 1.5 لتر,wrong_item,12
+9298,2026-11-04,MAN,MAN-104,زيت عباد الشمس 1 لتر,wrong_item,208.8
+9327,2026-11-04,NSR,NSR-104,مكسرات مشكله ٢٠٠ جم,wrong_item,96
+9363,2026-11-05,TAN,TAN-104,HALF Fat Milk 1LTR,wrong_item,36
+9368,2026-11-05,NSR,NSR-104,طماطم ١ ك,return,44
+9424,2026-11-06,NSR,NSR-102,مياه معدنيه ١.٥ ل,return,12
+9427,2026-11-06,NSR,NSR-101,مناديل ورقيه,wrong_item,22
+9428,2026-11-06,NSR,NSR-102,مناديل ورقيه,wrong_item,22
+9456,2026-11-07,MAN,MAN-104,مشروب غازي 1 لتر,wrong_item,34
+9459,2026-11-07,MAN,MAN-104,الواح شوكولاتة,void_after_sale,30
+9474,2026-11-07,MAN,MAN-104,مكرونة 400 جرام,wrong_item,42
+9480,2026-11-07,TAN,TAN-104,PAPER Tissues,wrong_item,41.8
+9525,2026-11-08,MAN,MAN-104,زبادي طبيعي 105 جرام,void_after_sale,27
+9603,2026-11-09,MAN,MAN-103,زبدة 200 جرام,return,70
+9615,2026-11-09,NSR,NSR-102,مياه غازيه ٣٣٠ مل,return,9
+9632,2026-11-10,MAN,MAN-104,بطاطس 1 كيلو,wrong_item,18
+9634,2026-11-10,MAN,MAN-104,زيت عباد الشمس 2 لتر,wrong_item,112
+9642,2026-11-10,MAN,MAN-102,كرواسون جبنة,wrong_item,8
+9685,2026-11-11,MAN,MAN-104,خيار 1 كيلو,wrong_item,20
+9703,2026-11-11,TAN,TAN-101,SPARKLING WATER 330ML,return,17.46
+9704,2026-11-11,TAN,TAN-101,VANIL Cake,void_after_sale,30
+9705,2026-11-11,TAN,TAN-104,MINERAL WATER 1.5L,return,5.82
+9711,2026-11-11,NSR,NSR-102,طماطم ١ ك,void_after_sale,44
+9713,2026-11-11,NSR,NSR-104,سكر ابيض ١ ك,wrong_item,117.8
+9741,2026-11-12,MAN,MAN-104,تفاح 1 كيلو,wrong_item,90
+9757,2026-11-12,TAN,TAN-102,TOMATOES 1KG,return,66
+9761,2026-11-12,NSR,NSR-104,فراخ مجمده ١ ك,return,170
+9771,2026-11-12,NSR,NSR-103,موز ١ ك,wrong_item,35
+9780,2026-11-13,MAN,MAN-104,شيبسي 50 جرام,wrong_item,38
+9800,2026-11-13,MAN,MAN-103,بسكويت بالشوكولاتة,void_after_sale,21.6
+9801,2026-11-13,MAN,MAN-104,زبادي طبيعي 450 جرام,return,24
+9857,2026-11-14,MAN,MAN-102,الواح شوكولاتة,void_after_sale,30
+9860,2026-11-14,MAN,MAN-104,بسكويت بالشوكولاتة,return,12
+9862,2026-11-14,MAN,MAN-101,فول معلب 400 جرام,void_after_sale,22
+9868,2026-11-14,MAN,MAN-101,قشطة 200 جرام,return,58
+9869,2026-11-14,MAN,MAN-104,الواح شوكولاتة,wrong_item,15
+9890,2026-11-14,NSR,NSR-103,جبنه بيضاء ٥٠٠ جم,wrong_item,68
+9909,2026-11-14,NSR,NSR-103,زبادي طبيعي ١٠٥ جم,return,36
+9917,2026-11-15,MAN,MAN-104,طماطم 1 كيلو,wrong_item,19.8
+9938,2026-11-15,MAN,MAN-104,سكر ابيض 1 كيلو,wrong_item,62
+9968,2026-11-15,NSR,NSR-104,لبن نصف دسم ١ ل,void_after_sale,68.4
+9990,2026-11-16,MAN,MAN-102,صلصة طماطم 200 جرام,return,18
+9995,2026-11-16,MAN,MAN-104,مكرونة 400 جرام,wrong_item,28
+10017,2026-11-16,NSR,NSR-104,شاي ناعم ١٠٠ جم,return,38
+10030,2026-11-17,MAN,MAN-104,لبن كامل الدسم 1 لتر,wrong_item,38
+10079,2026-11-18,MAN,MAN-104,زيت عباد الشمس 1 لتر,wrong_item,116
+10079,2026-11-18,MAN,MAN-104,بطاطس 1 كيلو,void_after_sale,54
+10083,2026-11-18,MAN,MAN-101,ارز مصري 1 كيلو,wrong_item,72
+10089,2026-11-18,MAN,MAN-101,زبادي طبيعي 105 جرام,wrong_item,9
+10131,2026-11-19,MAN,MAN-101,شيبسي 50 جرام,wrong_item,20
+10146,2026-11-19,TAN,TAN-101,FLOUR 1kg,wrong_item,18
+10165,2026-11-19,NSR,NSR-103,مشروب غازي ١ ل,void_after_sale,34
+10165,2026-11-19,NSR,NSR-103,مناديل ورقيه,return,22
+10178,2026-11-20,MAN,MAN-101,ارز مصري 1 كيلو,return,108
+10179,2026-11-20,MAN,MAN-104,لحمة مفرومة 500 جرام,wrong_item,155
+10183,2026-11-20,MAN,MAN-104,مناديل ورقية,void_after_sale,44
+10188,2026-11-20,MAN,MAN-104,بصل 1 كيلو,void_after_sale,16
+10189,2026-11-20,MAN,MAN-104,مياه غازية 330 مل,wrong_item,18
+10191,2026-11-20,MAN,MAN-103,تفاح 1 كيلو,void_after_sale,135
+10197,2026-11-20,MAN,MAN-104,زيت عباد الشمس 2 لتر,void_after_sale,112
+10244,2026-11-20,NSR,NSR-101,لبن كامل الدسم ١ ل,wrong_item,38
+10245,2026-11-20,NSR,NSR-102,سكر ابيض ١ ك,void_after_sale,62
+10263,2026-11-21,MAN,MAN-104,بصل 1 كيلو,wrong_item,32
+10270,2026-11-21,MAN,MAN-104,زيت عباد الشمس 1 لتر,void_after_sale,52.2
+10320,2026-11-22,MAN,MAN-104,توست ابيض,void_after_sale,28.5
+10326,2026-11-22,MAN,MAN-103,عصير برتقال 1 لتر,return,48
+10355,2026-11-22,NSR,NSR-104,صلصه طماطم ٢٠٠ جم,void_after_sale,36
+10369,2026-11-22,NSR,NSR-102,شيبسي ٥٠ جم,wrong_item,20
+10381,2026-11-23,MAN,MAN-104,قشطة 200 جرام,void_after_sale,58
+10396,2026-11-23,TAN,TAN-104,TOMATO PASTE 200G,return,36
+10429,2026-11-24,MAN,MAN-104,سكر ابيض 1 كيلو,void_after_sale,93
+10442,2026-11-24,MAN,MAN-104,كيك فانيليا,wrong_item,15
+10483,2026-11-25,MAN,MAN-104,مكرونة 400 جرام,wrong_item,13.3
+10487,2026-11-25,MAN,MAN-104,بسكويت بالشوكولاتة,wrong_item,24
+10500,2026-11-25,TAN,TAN-102,PASTA 400g,return,42
+10520,2026-11-26,MAN,MAN-104,سكر ابيض 1 كيلو,wrong_item,62
+10528,2026-11-26,MAN,MAN-104,مياه معدنية 1.5 لتر,void_after_sale,18
+10532,2026-11-26,MAN,MAN-104,شيبسي 50 جرام,wrong_item,20
+10533,2026-11-26,MAN,MAN-104,فراخ مجمدة 1 كيلو,wrong_item,170
+10536,2026-11-26,MAN,MAN-104,لبن كامل الدسم 1 لتر,wrong_item,76
+10558,2026-11-26,NSR,NSR-102,زبادي طبيعي ٤٥٠ جم,return,21.6
+10567,2026-11-26,NSR,NSR-101,زبادي طبيعي ١٠٥ جم,return,18
+10576,2026-11-27,MAN,MAN-104,لبن كامل الدسم 1 لتر,wrong_item,34.2
+10581,2026-11-27,MAN,MAN-104,لبن كامل الدسم 1 لتر,return,147.44
+10582,2026-11-27,MAN,MAN-104,زيت عباد الشمس 2 لتر,return,112
+10582,2026-11-27,MAN,MAN-104,مناديل ورقية,wrong_item,22
+10610,2026-11-27,NSR,NSR-104,زيت عباد الشمس ١ ل,void_after_sale,116
+10618,2026-11-27,NSR,NSR-102,لحمه مفرومه ٥٠٠ جم,wrong_item,465
+10625,2026-11-27,NSR,NSR-103,زيت عباد الشمس ١ ل,void_after_sale,156.6
+10630,2026-11-27,NSR,NSR-102,مشروب غازي ١ ل,wrong_item,51
+10645,2026-11-28,MAN,MAN-104,بسكويت بالشوكولاتة,void_after_sale,24
+10659,2026-11-28,TAN,TAN-101,VANIL Cake,wrong_item,30
+10684,2026-11-28,NSR,NSR-104,كرواسون جبنه,return,8
+10711,2026-11-29,MAN,MAN-104,زبادي طبيعي 105 جرام,return,18
+10778,2026-11-30,MAN,MAN-104,فول معلب 400 جرام,wrong_item,22
+10807,2026-11-30,NSR,NSR-101,جبنه بيضاء ٥٠٠ جم,return,136

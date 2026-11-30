@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مين خسر؟ | اكتشف الفلوس اللي بتضيع من شركتك</title>
+<meta name="description" content="مين خسر؟ بيربط مبيعاتك ومخزونك ومصروفاتك ويقولك المشاكل اللي صاحب الشركة مش شايفها، وكام جنيه بتضيع بسببها.">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="assets/icon.svg" alt="" width="40" height="40"><div><h1>مين خسر؟</h1><p id="company">...</p></div></div>
+  <nav id="tabs"><button data-tab="findings" class="on">النتائج</button><button data-tab="sie">الربط بـ SIE</button><button data-tab="upload">ارفع بياناتك</button><button data-tab="how">إزاي بيشتغل</button></nav>
+  <button id="gear" class="ghost" title="إعدادات">⚙ نص بالذكاء الاصطناعي</button>
+</header>
+<main id="view"></main>
+<dialog id="settings"><form method="dialog"><h3>صياغة النص بنموذج لغة (اختياري)</h3>
+<p class="muted">من غير مفتاح البرنامج شغال بنفس الأرقام ونص محسوب. لو حطيت مفتاح متوافق مع OpenAI (OpenAI, Groq, OpenRouter, Gemini) النموذج بيكتب النص بالعامية، وأي رقم مش في الحسابات بيتمسح النص كله ويرجع النص المحسوب. المفتاح بيفضل في متصفحك.</p>
+<label>Base URL<input id="llmBase" dir="ltr" placeholder="https://api.openai.com/v1"></label><label>Model<input id="llmModel" dir="ltr" placeholder="gpt-4o-mini"></label><label>API key<input id="llmKey" dir="ltr" type="password" placeholder="sk-..."></label>
+<menu><button value="save" class="primary">حفظ</button><button value="clear" class="ghost">مسح المفتاح</button><button value="x" class="ghost">إلغاء</button></menu></form></dialog>
+<script type="module" src="src/app.js"></script>
+</body></html>
