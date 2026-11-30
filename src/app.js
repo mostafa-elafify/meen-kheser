@@ -37,13 +37,13 @@ function card(f) {
   <div class="head" data-toggle="${f.id}"><div class="rank">${f.rank}</div><div><h3>${esc(f.title)}</h3><p>${esc(t.text)}</p><p style="margin-top:6px">${badge}<span class="badge">${d === 'approved' ? '✔ معتمد' : d === 'dismissed' ? 'متجاهَل' : 'محتاج قرارك'}</span></p></div>
   <div class="money"><b>${fmt(f.loss)} جنيه</b><small>خسارة آخر 3 شهور<br>≈ ${fmt(f.monthly)} جنيه في الشهر لو كمّلت</small></div></div>
   <div class="body">
-   <h4>إزاي وصلنا للرقم (كل خطوة محسوبة من الأسطر الأصلية)</h4>
-   <div class="rows"><table class="steps"><tbody>${f.steps.map((s) => `<tr><td>${esc(s.label)}</td><td class="f">${esc(s.formula)}</td><td class="v">${esc(s.value)}</td></tr>`).join('')}</tbody></table></div>
-   <h4>الدليل</h4><p class="muted">${esc(f.evidence.note)}</p>
+   <div data-part="steps"><h4>إزاي وصلنا للرقم (كل خطوة محسوبة من الأسطر الأصلية)</h4>
+   <div class="rows"><table class="steps"><tbody>${f.steps.map((s) => `<tr><td>${esc(s.label)}</td><td class="f">${esc(s.formula)}</td><td class="v">${esc(s.value)}</td></tr>`).join('')}</tbody></table></div></div>
+   <div data-part="chart"><h4>الدليل</h4><p class="muted">${esc(f.evidence.note)}</p>
    <div class="grid2">${chart(f.evidence.chart)}${f.evidence.extra ? chart({ kind: 'bar', unit: 'جنيه', series: [{ name: f.evidence.extra.label, points: f.evidence.extra.points }] }) : ''}</div>
    <div style="margin-top:12px">${table(f.evidence.columns, f.evidence.rows)}</div>
-   ${f.sieNote ? `<p class="muted">ربط SIE: ${esc(f.sieNote)}</p>` : ''}
-   <div class="action"><b>الإجراء المقترح</b><p>${esc(f.action.text)}</p><div class="btns"><button class="primary" data-approve="${f.key}">اعتمد الإجراء</button><button class="sec" data-dismiss="${f.key}">تجاهل</button>${d ? `<button class="sec" data-undo="${f.key}">رجّع القرار</button>` : ''}<span class="muted">توفير متوقع ≈ ${fmt(f.action.saving)} جنيه في الشهر</span></div></div>
+   ${f.sieNote ? `<p class="muted">ربط SIE: ${esc(f.sieNote)}</p>` : ''}</div>
+   <div class="action" data-part="action"><b>الإجراء المقترح</b><p>${esc(f.action.text)}</p><div class="btns"><button class="primary" data-approve="${f.key}">اعتمد الإجراء</button><button class="sec" data-dismiss="${f.key}">تجاهل</button>${d ? `<button class="sec" data-undo="${f.key}">رجّع القرار</button>` : ''}<span class="muted">توفير متوقع ≈ ${fmt(f.action.saving)} جنيه في الشهر</span></div></div>
   </div></article>`;
 }
 
@@ -115,5 +115,8 @@ $('#settings').addEventListener('close', () => { const v = $('#settings').return
   S.backendInfo = await RemoteBackend.probe(); await load(co, res, 'demo');
   // deep links used for screenshots: #tab=sie  #open=2  #approve=1
   const h = new URLSearchParams(location.hash.slice(1)); if (h.get('tab')) S.tab = h.get('tab'); const f = (n) => S.audit.findings[n - 1]; if (h.get('approve') && f(+h.get('approve'))) { S.decisions[f(+h.get('approve')).key] = 'approved'; }
-  if (h.get('open')) S.open = new Set(h.get('open').split(',').map((n) => f(+n)?.id)); render();
+  if (h.has('open')) S.open = new Set(h.get('open').split(',').map((n) => f(+n)?.id).filter(Boolean)); render();
+  // demo-video helpers: #go=N&at=steps|chart|action scrolls to a part of finding N, #cap=text shows a caption bar
+  if (h.get('go')) { document.querySelectorAll('.hero,.lead').forEach((e) => e.remove()); document.querySelectorAll('.card').forEach((c) => { if (c.dataset.id !== f(+h.get('go'))?.id) c.remove(); }); const at = h.get('at'); if (at) document.querySelectorAll('.card .body > [data-part]').forEach((e) => { if (e.dataset.part !== at) e.remove(); }); }
+  if (h.get('cap')) { const c = document.createElement('div'); c.style.cssText = 'position:fixed;bottom:0;inset-inline:0;background:#0f2a43ee;color:#fff;padding:14px 28px;font-size:22px;text-align:center;z-index:50;line-height:1.5'; c.textContent = h.get('cap'); document.body.append(c); }
 })();

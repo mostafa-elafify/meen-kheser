@@ -2,4 +2,6 @@ node_modules
 .env
 shots/
 *.log
-data/_truth.json.bak
+video/*.png
+video/audio/
+video/*.mp4
