@@ -7,7 +7,7 @@
 Most tools show a small-business owner a dashboard of numbers. Meen Kheser reads the company's sales, inventory, expense and staff data together and says: **"I found this problem, and this is the money you may be losing because of it."** Each finding comes with the evidence, the exact calculation, an EGP figure, and an action the owner can approve or dismiss.
 
 - Live demo (Arabic-first): https://mostafa-elafify.github.io/meen-kheser/
-- Demo video (Egyptian Arabic narration, English technical terms): **VIDEO_URL**
+- Demo video (Egyptian Arabic narration, English technical terms): [https://github.com/mostafa-elafify/meen-kheser/raw/main/video/meen-kheser-demo.mp4](https://github.com/mostafa-elafify/meen-kheser/raw/main/video/meen-kheser-demo.mp4)
 - Source: https://github.com/mostafa-elafify/meen-kheser
 
 ## The five problems it finds
