@@ -26,6 +26,14 @@ async function call(path, body, tries = 6) {
 
 export function info() { const c = cfg(); return { sie: true, name: c.base.includes('superlinked.com') ? 'SIE Serverless' : 'SIE (self-hosted)', model: c.model, reranker: c.reranker || null, endpoint: c.base }; }
 
+// One quick encode, no retries: tells the page whether the model is loaded and answering (a cold server returns 503).
+let _ready = false;
+export async function ready() {
+  if (_ready) return true; const c = cfg(); const headers = { 'content-type': 'application/json' }; if (c.key) headers.authorization = 'Bearer ' + c.key;
+  try { const r = await fetch(c.base + '/v1/encode/' + c.model, { method: 'POST', headers, body: JSON.stringify({ items: [{ text: 'ping' }], params: { output_types: ['dense'], is_query: true } }), signal: AbortSignal.timeout(8000) }); _ready = r.ok; } catch { _ready = false; }
+  return _ready;
+}
+
 export async function embed(texts, kind = 'query') {
   const c = cfg();
   const out = [];
