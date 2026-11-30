@@ -1,12 +1,13 @@
 import { audit, fmt, expCatAr } from './analyze.js';
 import { phrase } from './llm.js';
 import { readWorkbook, loadXLSX } from './excel.js';
+import { viewDesk, deskClick, D } from './deskview.js';
 import { parseCSV, toCSV, TEMPLATES, buildCompany, LocalBackend, RemoteBackend, resolveAll } from './upload.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('mk:' + k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem('mk:' + k, JSON.stringify(v)) };
-const S = { co: null, res: null, audit: null, decisions: store.get('decisions', {}), open: new Set(), tab: 'findings', text: {}, backendInfo: null, source: 'demo' };
+const S = { co: null, res: null, audit: null, decisions: store.get('decisions', {}), open: new Set(), tab: 'desk', text: {}, backendInfo: null, source: 'demo' };
 
 const COLORS = ['#d6284f', '#2a6fdb', '#12805c', '#b7791f'];
 function chart(c) {
@@ -106,7 +107,7 @@ function viewHow() {
 }
 
 function render() {
-  const v = $('#view'); v.innerHTML = { findings: viewFindings, sie: viewSie, upload: viewUpload, how: viewHow }[S.tab](); $('#company').innerHTML = `<span>${esc(S.co.company.name)} · ${S.co.branches.length} فروع ·</span> <bdi dir="ltr" class="rng">${esc(S.co.company.from)} → ${esc(S.co.company.to)}</bdi>`;
+  const v = $('#view'); v.innerHTML = { desk: viewDesk, findings: viewFindings, sie: viewSie, upload: viewUpload, how: viewHow }[S.tab](); $('#company').innerHTML = S.tab === 'desk' && D.data ? `<span>${esc(D.data.shop)} · ${D.shop.customers.length} مشترين</span>` : `<span>${esc(S.co.company.name)} · ${S.co.branches.length} فروع ·</span> <bdi dir="ltr" class="rng">${esc(S.co.company.from)} → ${esc(S.co.company.to)}</bdi>`;
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === S.tab));
 }
 async function phraseAll() {
@@ -116,6 +117,7 @@ async function load(co, res, source) {
   S.co = co; S.res = res; S.source = source; S.audit = audit(co, res); S.text = {}; S.open = new Set(S.audit.findings.length ? [S.audit.findings[0].id] : []); render(); phraseAll();
 }
 document.addEventListener('click', async (e) => {
+  const dt = e.target.closest('[data-dtoggle],[data-ddec],#dRun'); if (dt && (await deskClick(dt, S, render, () => RemoteBackend.probe()))) return;
   const t = e.target.closest('[data-toggle],[data-approve],[data-dismiss],[data-undo],[data-tab],#gear,#runUpload,#loadDemo,#pickFiles'); if (!t) return;
   if (t.dataset.tab) { S.tab = t.dataset.tab; return render(); }
   if (t.dataset.toggle) { const id = t.dataset.toggle; S.open.has(id) ? S.open.delete(id) : S.open.add(id); return render(); }
@@ -141,6 +143,7 @@ bf.addEventListener('change', async () => {
 $('#settings').addEventListener('close', () => { const v = $('#settings').returnValue; if (v === 'save') store.set('llm', { baseUrl: $('#llmBase').value.trim(), model: $('#llmModel').value.trim(), apiKey: $('#llmKey').value.trim() }); if (v === 'clear') store.set('llm', {}); if (v === 'save' || v === 'clear') { S.text = {}; render(); phraseAll(); } });
 (async () => {
   const [co, res] = await Promise.all([fetch('data/company.json').then((r) => r.json()), fetch('data/resolution.json').then((r) => r.json())]);
+  [D.data, D.shop] = await Promise.all([fetch('data/desk/results.json').then((r) => r.json()), fetch('data/desk/shop.json').then((r) => r.json())]);
   S.backendInfo = await RemoteBackend.probe(); await load(co, res, 'demo');
   // deep links used for screenshots: #tab=sie  #open=2  #approve=1
   const h = new URLSearchParams(location.hash.slice(1)); if (h.get('tab')) S.tab = h.get('tab'); const f = (n) => S.audit.findings[n - 1]; if (h.get('approve') && f(+h.get('approve'))) { S.decisions[f(+h.get('approve')).key] = 'approved'; }

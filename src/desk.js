@@ -62,7 +62,7 @@ export function decide(order, customer, shop) {
     const out = { raw: l.raw, qty: l.qty, unit: l.unit, askedPrice: l.askedPrice, match: l.match, notes: [] };
     if (l.match.status !== 'matched') {
       out.decision = l.match.status === 'no_match' ? 'not_in_catalogue' : 'ask'; bump('ask');
-      reasons.push(l.match.status === 'no_match' ? `"${l.raw}" is not in the catalogue (best guess scored ${l.match.confidence}, below ${THRESH.floor}), so I will not pick an item.` : `"${l.raw}" could be ${l.match.best.name} or ${l.match.runnerUp.name} (scores ${l.match.best.score.toFixed(3)} vs ${l.match.runnerUp.score.toFixed(3)}), too close to choose.`);
+      reasons.push(l.match.status === 'no_match' ? `"${l.raw}" is not in the catalogue (closest item has SIE similarity ${l.match.confidence}, below ${THRESH.floor}), so I will not pick an item.` : `"${l.raw}" could be ${l.match.best.name} or ${l.match.runnerUp.name} (scores ${l.match.best.score.toFixed(3)} vs ${l.match.runnerUp.score.toFixed(3)}), too close to choose.`);
       lines.push(out); continue;
     }
     const c = by.get(l.match.best.code); out.code = c.code; out.item = c.name; out.listPrice = c.price;
@@ -140,7 +140,7 @@ export async function runDesk({ text, customerId, shop, backend, id = 'ORD' }) {
   const res = decide(lines, customer, shop);
   const reply = composeReply(res, customer), g = guard(reply, res, customer, shop);
   const out = { order_id: id, customer: { id: customer.id, name: customer.name, lang: customer.lang }, status: res.status, requires_human_approval: res.status === 'ready_for_approval' || res.status === 'hold',
-    lines: res.lines.map((l) => ({ raw: l.raw, qty: l.qty, unit: l.unit, asked_price: l.askedPrice, decision: l.decision, item_code: l.code || null, item: l.item || null, price: l.price ?? null, fill_qty: l.fill ?? null, backorder_qty: l.backorder ?? null, confidence: l.match.confidence, margin: l.match.margin, runner_up: l.match.runnerUp.code, notes: l.notes })),
+    lines: res.lines.map((l) => ({ raw: l.raw, qty: l.qty, unit: l.unit, asked_price: l.askedPrice, decision: l.decision, item_code: l.code || null, item: l.item || null, price: l.price ?? null, fill_qty: l.fill ?? null, backorder_qty: l.backorder ?? null, confidence: +Math.min(1, l.match.best.score).toFixed(3), similarity: l.match.confidence, margin: l.match.margin, candidates: [l.match.best, l.match.runnerUp].map((x) => ({ code: x.code, name: x.name, score: +Math.min(1, x.score).toFixed(3) })), runner_up: l.match.runnerUp.code, notes: l.notes })),
     total: res.total, at_risk: res.atRisk, reasons: res.reasons, skipped_text: parsed.skipped,
     messages: [{ ...reply, guard: g, sent: g.pass && !reply.needsApproval, held_for_approval: reply.needsApproval, blocked_by_guard: !g.pass }], engine: { name: backend.name, model: backend.model } };
   return out;
