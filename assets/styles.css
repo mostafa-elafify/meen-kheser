@@ -34,3 +34,4 @@ dialog{border:0;border-radius:16px;padding:22px;max-width:520px;width:92%;box-sh
 .upbanner .uptext{display:flex;flex-direction:column;gap:4px;min-width:0}.upbanner b{font-size:18px;line-height:1.5}.upbanner span{font-size:13px;color:#5b5b5b}.upbanner .upstatus{color:#b3261e;font-weight:700}
 .upbtn{flex:none;background:#0f2a43;color:#fff;border:0;border-radius:12px;min-height:48px;padding:0 28px;font-size:17px;font-weight:800;cursor:pointer}
 @media(max-width:760px){.upbanner{flex-direction:column;align-items:stretch}.upbtn{width:100%;min-height:52px}.upbanner b{font-size:17px}.top{flex-wrap:wrap}}
+.rng{white-space:nowrap;unicode-bidi:isolate}

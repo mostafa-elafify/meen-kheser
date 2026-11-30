@@ -66,7 +66,7 @@ async function analyse(files, say) {
 function viewFindings() {
   const a = S.audit; const ap = a.findings.filter((f) => S.decisions[f.key] === 'approved'); const sav = ap.reduce((s, f) => s + f.action.saving, 0);
   const s = a.summary; const co = S.co.company;
-  return `${S.source === 'demo' ? banner() : ''}<p class="lead">مش داشبورد بيعرض أرقام. ده بيقولك: <b>اكتشفت المشكلة دي، ودي الفلوس اللي ممكن تكون بتخسرها بسببها.</b> التحليل على ${fmt(s.orders)} أوردر و${fmt(s.lines)} سطر مبيعات في ${s.branches} فروع من ${co.from} إلى ${co.to}، والمقارنة بين آخر 3 شهور وأول 3 شهور.</p>
+  return `${S.source === 'demo' ? banner() : ''}<p class="lead">مش داشبورد بيعرض أرقام. ده بيقولك: <b>اكتشفت المشكلة دي، ودي الفلوس اللي ممكن تكون بتخسرها بسببها.</b> التحليل على ${fmt(s.orders)} أوردر و${fmt(s.lines)} سطر مبيعات في ${s.branches} فروع من <bdi dir="ltr" class="rng">${co.from}</bdi> إلى <bdi dir="ltr" class="rng">${co.to}</bdi>، والمقارنة بين آخر 3 شهور وأول 3 شهور.</p>
   <section class="hero"><div class="stat big"><small>فلوس ضايعة في آخر 3 شهور (${a.findings.length} مشاكل)</small><b>${fmt(a.total)} جنيه</b></div><div class="stat"><small>إجراءات معتمدة</small><b>${ap.length} / ${a.findings.length}</b></div><div class="stat"><small>توفير شهري متوقع من المعتمد</small><b>${fmt(sav)} جنيه</b></div></section>
   ${a.findings.length ? a.findings.map(card).join('') : '<div class="panel">مفيش مشاكل واضحة في البيانات دي. جرّب بيانات أطول من 4 شهور على الأقل.</div>'}`;
 }
@@ -100,7 +100,7 @@ function viewHow() {
 }
 
 function render() {
-  const v = $('#view'); v.innerHTML = { findings: viewFindings, sie: viewSie, upload: viewUpload, how: viewHow }[S.tab](); $('#company').textContent = `${S.co.company.name} · ${S.co.branches.length} فروع · ${S.co.company.from} → ${S.co.company.to}`;
+  const v = $('#view'); v.innerHTML = { findings: viewFindings, sie: viewSie, upload: viewUpload, how: viewHow }[S.tab](); $('#company').innerHTML = `<span>${esc(S.co.company.name)} · ${S.co.branches.length} فروع ·</span> <bdi dir="ltr" class="rng">${esc(S.co.company.from)} → ${esc(S.co.company.to)}</bdi>`;
   document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === S.tab));
 }
 async function phraseAll() {
