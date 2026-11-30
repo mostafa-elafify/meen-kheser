@@ -54,7 +54,7 @@ The accuracy numbers are measured against the generator's own answer key (`data/
 
 ## Use it on your own data
 
-Open the "ارفع بياناتك" (upload) tab and drop CSV exports: `products`, `sales`, `purchases`, `writeoffs`, `expenses` and optionally `corrections`. Column names are listed in the tab, and `assets/sample-csv/` has the demo company in that format. Files are processed in the browser. Names are matched by SIE when the page is served by `npm start` with SIE configured, otherwise by a labelled offline fallback (character n-grams, less accurate: it changes the fuel total in the demo from 14,552 to about 9,985 EGP, which is why SIE is the real path). The last 3 months are compared with the earlier months, so upload at least 4 to 6 months.
+Open the "ارفع بياناتك" (upload) tab and drop Excel (.xlsx, .xls) or CSV exports (or use the banner on the first page). Workbooks are matched sheet by sheet by their column headers and title rows above the headers are skipped. The SheetJS parser is bundled in `assets/vendor` (no CDN): `products`, `sales`, `purchases`, `writeoffs`, `expenses` and optionally `corrections`. Column names are listed in the tab, and `assets/sample-csv/` has the demo company in that format. Files are processed in the browser. Names are matched by SIE when the page is served by `npm start` with SIE configured, otherwise by a labelled offline fallback (character n-grams, less accurate: it changes the fuel total in the demo from 14,552 to about 9,985 EGP, which is why SIE is the real path). The last 3 months are compared with the earlier months, so upload at least 4 to 6 months.
 
 ## Run it
 
@@ -63,7 +63,7 @@ Needs Node 20 or newer. No dependencies.
 ```bash
 git clone https://github.com/mostafa-elafify/meen-kheser.git && cd meen-kheser
 npm run static            # open http://localhost:8080 (precomputed SIE matches, offline upload fallback)
-npm test                  # audit, LLM guard, CSV round trip
+npm test                  # audit, LLM guard, CSV and Excel round trips
 
 # full SIE for uploads and for rebuilding the matches
 uv venv --python 3.12 .venv && . .venv/bin/activate && uv pip install sie-server
@@ -78,7 +78,7 @@ npm start                          # http://localhost:3000 with live SIE for upl
 ```
 index.html, assets/        Arabic-first UI (findings, SIE tab, upload, explainer)
 src/analyze.js             the five detectors and every calculation step
-src/resolve.js, upload.js  name matching and expense classification on SIE vectors, CSV upload
+src/resolve.js, upload.js  name matching and expense classification on SIE vectors, CSV/Excel upload (excel.js)
 src/llm.js                 optional phrasing layer with the number guard
 api/sie.js, server.js      SIE client and a zero-dependency server (static + /api/embed)
 scripts/generate-data.mjs  seeded demo company with the planted problems

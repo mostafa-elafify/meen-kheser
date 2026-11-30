@@ -1,5 +1,6 @@
 import { audit, fmt, expCatAr } from './analyze.js';
 import { phrase } from './llm.js';
+import { readWorkbook, loadXLSX } from './excel.js';
 import { parseCSV, toCSV, TEMPLATES, buildCompany, LocalBackend, RemoteBackend, resolveAll } from './upload.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -48,7 +49,7 @@ function card(f) {
 }
 
 function banner() {
-  return `<section class="upbanner" id="upbanner"><div class="uptext"><b>ارفع ملفات المبيعات والمخزون والمصروفات (CSV) وأنا أقولك فلوسك بتتسرّب فين</b><span>اللي تحت دلوقتي شركة تجريبية. ارفع ملفات شركتك وهتتحلل في متصفحك، من غير ما البيانات تتبعت لأي سيرفر.</span><span class="upstatus" id="bnStatus" role="status">${esc(S.bnMsg || '')}</span></div><button class="upbtn" id="pickFiles" type="button">ارفع الملف</button></section>`;
+  return `<section class="upbanner" id="upbanner"><div class="uptext"><b>ارفع ملفات المبيعات والمخزون والمصروفات (Excel أو CSV) وأنا أقولك فلوسك بتتسرّب فين</b><span>اللي تحت دلوقتي شركة تجريبية. ارفع ملفات شركتك وهتتحلل في متصفحك، من غير ما البيانات تتبعت لأي سيرفر.</span><span class="upstatus" id="bnStatus" role="status">${esc(S.bnMsg || '')}</span></div><button class="upbtn" id="pickFiles" type="button">ارفع ملف Excel أو CSV</button></section>`;
 }
 const KIND = { products: /product|منتج|صنف/i, sales: /sale|مبيع|order/i, purchases: /purchase|supplier|invoice|فاتور|مشتر/i, writeoffs: /write|waste|spoil|هالك/i, expenses: /expens|مصروف/i, corrections: /correct|تصحيح/i };
 function kindOf(name, rows) {
@@ -56,6 +57,11 @@ function kindOf(name, rows) {
   const cols = new Set(Object.keys(rows[0] || {})); let best = null, bn = 0;
   for (const [k, c] of Object.entries(TEMPLATES)) { const n = c.filter((x) => cols.has(x)).length; if (n > bn) { bn = n; best = k; } }
   return bn >= 3 ? best : null;
+}
+const isExcel = (f) => /\.(xlsx|xlsm|xlsb|xls)$/i.test(f.name);
+async function readAny(file) {
+  if (isExcel(file)) { const X = await loadXLSX(); return readWorkbook(X, new Uint8Array(await file.arrayBuffer())); }
+  const rows = parseCSV(await file.text()); const k = kindOf(file.name, rows); return { tables: k ? { [k]: rows } : {}, notes: k ? [] : [`${file.name}: معرفتش نوع الملف`] };
 }
 async function analyse(files, say) {
   if (!files.sales || !files.products) { say('محتاج على الأقل ملف المبيعات وقائمة المنتجات. اللي وصلني: ' + (Object.keys(files).join('، ') || 'مفيش') + '. ممكن تختار كل الملفات مرة واحدة.'); return; }
@@ -85,8 +91,8 @@ function viewSie() {
 }
 function viewUpload() {
   const names = { products: 'قائمة المنتجات products.csv', sales: 'المبيعات sales.csv', purchases: 'فواتير الموردين purchases.csv', writeoffs: 'الهالك writeoffs.csv', expenses: 'المصروفات expenses.csv', corrections: 'تصحيحات الأوردرات corrections.csv (اختياري)' };
-  return `<div class="panel"><h3>ارفع ملفات شركتك</h3><p>اسحب ملفات CSV من نظام الكاشير والمحاسبة. كل الحسابات بتتم في متصفحك والبيانات مبتتبعتش لأي سيرفر${S.backendInfo ? '' : ' (غير أسماء المنتجات والمصروفات لو في SIE شغال على السيرفر)'}.</p>
-  <div class="files">${Object.keys(names).map((k) => `<label>${names[k]}<input type="file" accept=".csv" data-file="${k}"></label>`).join('')}</div>
+  return `<div class="panel"><h3>ارفع ملفات شركتك</h3><p>اسحب ملفات Excel أو CSV من نظام الكاشير والمحاسبة. كل الحسابات بتتم في متصفحك والبيانات مبتتبعتش لأي سيرفر${S.backendInfo ? '' : ' (غير أسماء المنتجات والمصروفات لو في SIE شغال على السيرفر)'}.</p>
+  <div class="files">${Object.keys(names).map((k) => `<label>${names[k]}<input type="file" accept=".xlsx,.xls,.csv" data-file="${k}"></label>`).join('')}</div>
   <div class="btns"><button class="primary" id="runUpload">حلّل بياناتي</button><button class="sec" id="loadDemo">ارجع للبيانات التجريبية</button><span id="upStatus" class="muted"></span></div></div>
   <div class="panel"><h3>الأعمدة المطلوبة</h3>${Object.entries(TEMPLATES).map(([k, c]) => `<p><code>${k}.csv</code>: ${c.map((x) => `<code>${x}</code>`).join(' ')}</p>`).join('')}<p class="muted">جرّب بملفات الشركة التجريبية: <a href="assets/sample-csv/sales.csv">sales</a> · <a href="assets/sample-csv/products.csv">products</a> · <a href="assets/sample-csv/purchases.csv">purchases</a> · <a href="assets/sample-csv/writeoffs.csv">writeoffs</a> · <a href="assets/sample-csv/expenses.csv">expenses</a> · <a href="assets/sample-csv/corrections.csv">corrections</a></p></div>`;
 }
@@ -119,18 +125,18 @@ document.addEventListener('click', async (e) => {
   if (t.id === 'pickFiles') return $('#bannerFile').click();
   if (t.id === 'loadDemo') { const [co, res] = await Promise.all([fetch('data/company.json').then((r) => r.json()), fetch('data/resolution.json').then((r) => r.json())]); S.tab = 'findings'; return load(co, res, 'demo'); }
   if (t.id === 'runUpload') {
-    const st = $('#upStatus'); const files = {}; for (const i of document.querySelectorAll('[data-file]')) if (i.files[0]) files[i.dataset.file] = parseCSV(await i.files[0].text());
+    const st = $('#upStatus'); const files = {}; for (const i of document.querySelectorAll('[data-file]')) if (i.files[0]) { const r = await readAny(i.files[0]); const t = isExcel(i.files[0]) ? (r.tables[i.dataset.file] || Object.values(r.tables)[0]) : Object.values(r.tables)[0] || parseCSV(await i.files[0].text()); if (t) files[i.dataset.file] = t; }
     if (!files.sales || !files.products) { st.textContent = 'محتاج على الأقل ملف المبيعات وقائمة المنتجات.'; return; }
     st.textContent = 'بنربط الأسماء...'; for (const k of ['purchases', 'writeoffs', 'expenses', 'corrections']) files[k] ||= [];
     const co = buildCompany(files, 'شركتك'); let be = await RemoteBackend.probe(); if (!be) be = new LocalBackend();
     try { const res = await resolveAll(co, be); S.tab = 'findings'; await load(co, res, 'upload'); } catch (err) { st.textContent = 'فشل الربط: ' + err.message; }
   }
 });
-const bf = document.createElement('input'); bf.type = 'file'; bf.id = 'bannerFile'; bf.accept = '.csv,text/csv'; bf.multiple = true; bf.hidden = true; document.body.append(bf);
+const bf = document.createElement('input'); bf.type = 'file'; bf.id = 'bannerFile'; bf.accept = '.xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel'; bf.multiple = true; bf.hidden = true; document.body.append(bf);
 bf.addEventListener('change', async () => {
   const say = (m) => { S.bnMsg = m; const e = $('#bnStatus'); if (e) e.textContent = m; };
-  try { const files = {}; for (const f of bf.files) { const rows = parseCSV(await f.text()); const k = kindOf(f.name, rows); if (k) files[k] = rows; }
-    if (!bf.files.length) return; await analyse(files, say); } catch (err) { say('مقدرتش أقرا الملف: ' + err.message); } bf.value = '';
+  try { const files = {}; const notes = []; for (const f of bf.files) { const r = await readAny(f); Object.assign(files, r.tables); notes.push(...r.notes); }
+    if (!bf.files.length) return; await analyse(files, (m) => say(m + (notes.length && !files.sales ? ' (' + notes.join('، ') + ')' : ''))); } catch (err) { say('مقدرتش أقرا الملف: ' + err.message); } bf.value = '';
 });
 $('#settings').addEventListener('close', () => { const v = $('#settings').returnValue; if (v === 'save') store.set('llm', { baseUrl: $('#llmBase').value.trim(), model: $('#llmModel').value.trim(), apiKey: $('#llmKey').value.trim() }); if (v === 'clear') store.set('llm', {}); if (v === 'save' || v === 'clear') { S.text = {}; render(); phraseAll(); } });
 (async () => {
