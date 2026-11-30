@@ -29,3 +29,8 @@ dialog{border:0;border-radius:16px;padding:22px;max-width:520px;width:92%;box-sh
 .how li{margin-bottom:8px}code{background:#eef2f6;border-radius:6px;padding:1px 6px;font-size:13px}
 @media(max-width:760px){.hero,.grid2{grid-template-columns:1fr}.head{flex-wrap:wrap}.money{margin:0;text-align:start}nav{margin:0;width:100%;overflow:auto}}
 .brand .logo{border-radius:8px;flex:none}
+
+.upbanner{display:flex;align-items:center;gap:16px;justify-content:space-between;background:#fff7e0;border:2px solid #ffd166;border-radius:16px;padding:16px 18px;margin-bottom:18px}
+.upbanner .uptext{display:flex;flex-direction:column;gap:4px;min-width:0}.upbanner b{font-size:18px;line-height:1.5}.upbanner span{font-size:13px;color:#5b5b5b}.upbanner .upstatus{color:#b3261e;font-weight:700}
+.upbtn{flex:none;background:#0f2a43;color:#fff;border:0;border-radius:12px;min-height:48px;padding:0 28px;font-size:17px;font-weight:800;cursor:pointer}
+@media(max-width:760px){.upbanner{flex-direction:column;align-items:stretch}.upbtn{width:100%;min-height:52px}.upbanner b{font-size:17px}.top{flex-wrap:wrap}}

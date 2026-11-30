@@ -47,10 +47,26 @@ function card(f) {
   </div></article>`;
 }
 
+function banner() {
+  return `<section class="upbanner" id="upbanner"><div class="uptext"><b>ارفع ملفات المبيعات والمخزون والمصروفات (CSV) وأنا أقولك فلوسك بتتسرّب فين</b><span>اللي تحت دلوقتي شركة تجريبية. ارفع ملفات شركتك وهتتحلل في متصفحك، من غير ما البيانات تتبعت لأي سيرفر.</span><span class="upstatus" id="bnStatus" role="status">${esc(S.bnMsg || '')}</span></div><button class="upbtn" id="pickFiles" type="button">ارفع الملف</button></section>`;
+}
+const KIND = { products: /product|منتج|صنف/i, sales: /sale|مبيع|order/i, purchases: /purchase|supplier|invoice|فاتور|مشتر/i, writeoffs: /write|waste|spoil|هالك/i, expenses: /expens|مصروف/i, corrections: /correct|تصحيح/i };
+function kindOf(name, rows) {
+  for (const [k, re] of Object.entries(KIND)) if (re.test(name)) return k;
+  const cols = new Set(Object.keys(rows[0] || {})); let best = null, bn = 0;
+  for (const [k, c] of Object.entries(TEMPLATES)) { const n = c.filter((x) => cols.has(x)).length; if (n > bn) { bn = n; best = k; } }
+  return bn >= 3 ? best : null;
+}
+async function analyse(files, say) {
+  if (!files.sales || !files.products) { say('محتاج على الأقل ملف المبيعات وقائمة المنتجات. اللي وصلني: ' + (Object.keys(files).join('، ') || 'مفيش') + '. ممكن تختار كل الملفات مرة واحدة.'); return; }
+  say('بنربط الأسماء...'); for (const k of ['purchases', 'writeoffs', 'expenses', 'corrections']) files[k] ||= [];
+  const co = buildCompany(files, 'شركتك'); let be = await RemoteBackend.probe(); if (!be) be = new LocalBackend();
+  try { const res = await resolveAll(co, be); S.tab = 'findings'; S.bnMsg = ''; await load(co, res, 'upload'); window.scrollTo(0, 0); } catch (err) { say('فشل الربط: ' + err.message); }
+}
 function viewFindings() {
   const a = S.audit; const ap = a.findings.filter((f) => S.decisions[f.key] === 'approved'); const sav = ap.reduce((s, f) => s + f.action.saving, 0);
   const s = a.summary; const co = S.co.company;
-  return `<p class="lead">مش داشبورد بيعرض أرقام. ده بيقولك: <b>اكتشفت المشكلة دي، ودي الفلوس اللي ممكن تكون بتخسرها بسببها.</b> التحليل على ${fmt(s.orders)} أوردر و${fmt(s.lines)} سطر مبيعات في ${s.branches} فروع من ${co.from} إلى ${co.to}، والمقارنة بين آخر 3 شهور وأول 3 شهور.</p>
+  return `${S.source === 'demo' ? banner() : ''}<p class="lead">مش داشبورد بيعرض أرقام. ده بيقولك: <b>اكتشفت المشكلة دي، ودي الفلوس اللي ممكن تكون بتخسرها بسببها.</b> التحليل على ${fmt(s.orders)} أوردر و${fmt(s.lines)} سطر مبيعات في ${s.branches} فروع من ${co.from} إلى ${co.to}، والمقارنة بين آخر 3 شهور وأول 3 شهور.</p>
   <section class="hero"><div class="stat big"><small>فلوس ضايعة في آخر 3 شهور (${a.findings.length} مشاكل)</small><b>${fmt(a.total)} جنيه</b></div><div class="stat"><small>إجراءات معتمدة</small><b>${ap.length} / ${a.findings.length}</b></div><div class="stat"><small>توفير شهري متوقع من المعتمد</small><b>${fmt(sav)} جنيه</b></div></section>
   ${a.findings.length ? a.findings.map(card).join('') : '<div class="panel">مفيش مشاكل واضحة في البيانات دي. جرّب بيانات أطول من 4 شهور على الأقل.</div>'}`;
 }
@@ -94,12 +110,13 @@ async function load(co, res, source) {
   S.co = co; S.res = res; S.source = source; S.audit = audit(co, res); S.text = {}; S.open = new Set(S.audit.findings.length ? [S.audit.findings[0].id] : []); render(); phraseAll();
 }
 document.addEventListener('click', async (e) => {
-  const t = e.target.closest('[data-toggle],[data-approve],[data-dismiss],[data-undo],[data-tab],#gear,#runUpload,#loadDemo'); if (!t) return;
+  const t = e.target.closest('[data-toggle],[data-approve],[data-dismiss],[data-undo],[data-tab],#gear,#runUpload,#loadDemo,#pickFiles'); if (!t) return;
   if (t.dataset.tab) { S.tab = t.dataset.tab; return render(); }
   if (t.dataset.toggle) { const id = t.dataset.toggle; S.open.has(id) ? S.open.delete(id) : S.open.add(id); return render(); }
   for (const [a, val] of [['approve', 'approved'], ['dismiss', 'dismissed']]) if (t.dataset[a]) { S.decisions[t.dataset[a]] = val; store.set('decisions', S.decisions); return render(); }
   if (t.dataset.undo) { delete S.decisions[t.dataset.undo]; store.set('decisions', S.decisions); return render(); }
   if (t.id === 'gear') { const c = store.get('llm', {}); $('#llmBase').value = c.baseUrl || ''; $('#llmModel').value = c.model || ''; $('#llmKey').value = c.apiKey || ''; return $('#settings').showModal(); }
+  if (t.id === 'pickFiles') return $('#bannerFile').click();
   if (t.id === 'loadDemo') { const [co, res] = await Promise.all([fetch('data/company.json').then((r) => r.json()), fetch('data/resolution.json').then((r) => r.json())]); S.tab = 'findings'; return load(co, res, 'demo'); }
   if (t.id === 'runUpload') {
     const st = $('#upStatus'); const files = {}; for (const i of document.querySelectorAll('[data-file]')) if (i.files[0]) files[i.dataset.file] = parseCSV(await i.files[0].text());
@@ -108,6 +125,12 @@ document.addEventListener('click', async (e) => {
     const co = buildCompany(files, 'شركتك'); let be = await RemoteBackend.probe(); if (!be) be = new LocalBackend();
     try { const res = await resolveAll(co, be); S.tab = 'findings'; await load(co, res, 'upload'); } catch (err) { st.textContent = 'فشل الربط: ' + err.message; }
   }
+});
+const bf = document.createElement('input'); bf.type = 'file'; bf.id = 'bannerFile'; bf.accept = '.csv,text/csv'; bf.multiple = true; bf.hidden = true; document.body.append(bf);
+bf.addEventListener('change', async () => {
+  const say = (m) => { S.bnMsg = m; const e = $('#bnStatus'); if (e) e.textContent = m; };
+  try { const files = {}; for (const f of bf.files) { const rows = parseCSV(await f.text()); const k = kindOf(f.name, rows); if (k) files[k] = rows; }
+    if (!bf.files.length) return; await analyse(files, say); } catch (err) { say('مقدرتش أقرا الملف: ' + err.message); } bf.value = '';
 });
 $('#settings').addEventListener('close', () => { const v = $('#settings').returnValue; if (v === 'save') store.set('llm', { baseUrl: $('#llmBase').value.trim(), model: $('#llmModel').value.trim(), apiKey: $('#llmKey').value.trim() }); if (v === 'clear') store.set('llm', {}); if (v === 'save' || v === 'clear') { S.text = {}; render(); phraseAll(); } });
 (async () => {
