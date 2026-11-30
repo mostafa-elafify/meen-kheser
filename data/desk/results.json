@@ -11,7 +11,8 @@
    "meta": {
     "format": "whatsapp_text",
     "lang": "ar",
-    "text": "السلام عليكم، عايز ٥ كراتين ماجى اندومي ١٢ علبة و ٢ شوال ملح تاتا من فضلك"
+    "text": "السلام عليكم، عايز ٥ كراتين ماجى اندومي ١٢ علبة و ٢ شوال ملح تاتا من فضلك",
+    "extraction": null
    },
    "result": {
     "order_id": "ORD-1",
@@ -130,9 +131,15 @@
   },
   {
    "meta": {
-    "format": "whatsapp_text",
+    "format": "pdf",
     "lang": "en",
-    "text": "Please send 6 cases Aashirvaad atta 5kg and 4 cases Taj Mahal tea 250g"
+    "text": "6 cases Aashirvaad atta 5kg\n4 cases Taj Mahal tea 250g",
+    "extraction": {
+     "file": "data/desk/inputs/ord-2-po.pdf",
+     "model": "SIE docling:ocr",
+     "text": "6 cases Aashirvaad atta 5kg\n4 cases Taj Mahal tea 250g",
+     "raw": "| Item                |   Qty | Unit   |\n|---------------------|-------|--------|\n| Aashirvaad atta 5kg |     6 | cases  |\n| Taj Mahal tea 250g  |     4 | cases  |"
+    }
    },
    "result": {
     "order_id": "ORD-2",
@@ -145,7 +152,7 @@
     "requires_human_approval": true,
     "lines": [
      {
-      "raw": "Please send 6 cases Aashirvaad atta 5kg",
+      "raw": "6 cases Aashirvaad atta 5kg",
       "qty": 6,
       "unit": "cases",
       "asked_price": null,
@@ -253,9 +260,15 @@
   },
   {
    "meta": {
-    "format": "whatsapp_text",
+    "format": "photo",
     "lang": "hinglish",
-    "text": "3 peti fortune tel 1 litre @1650, 2 box red label chai"
+    "text": "3 peti fortune tel 1 litre @1650\n2 box red label chai",
+    "extraction": {
+     "file": "data/desk/inputs/ord-3-chit.png",
+     "model": "SIE docling:ocr",
+     "text": "3 peti fortune tel 1 litre @1650\n2 box red label chai",
+     "raw": "3 peti fortune tel 1 litre @1650\n\n2 box red label chai"
+    }
    },
    "result": {
     "order_id": "ORD-3",
@@ -380,7 +393,8 @@
    "meta": {
     "format": "whatsapp_text",
     "lang": "hinglish",
-    "text": "5 peti aashirvaad atta chahiye"
+    "text": "5 peti aashirvaad atta chahiye",
+    "extraction": null
    },
    "result": {
     "order_id": "ORD-4",
@@ -474,7 +488,8 @@
    "meta": {
     "format": "whatsapp_text",
     "lang": "hi",
-    "text": "5 पेटी मैगी 12 वाला, २ बैग नमक, 3 पेटी लक्स साबुन"
+    "text": "5 पेटी मैगी 12 वाला, २ बैग नमक, 3 पेटी लक्स साबुन",
+    "extraction": null
    },
    "result": {
     "order_id": "ORD-5",

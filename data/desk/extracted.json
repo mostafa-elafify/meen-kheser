@@ -1,0 +1,16 @@
+{
+ "ORD-2": {
+  "file": "data/desk/inputs/ord-2-po.pdf",
+  "sha256": "3f8adff4290715f75f540268fcba0e0fa7af6bfcf5b70dbf75b341a530c320de",
+  "model": "SIE docling:ocr",
+  "text": "6 cases Aashirvaad atta 5kg\n4 cases Taj Mahal tea 250g",
+  "raw": "| Item                |   Qty | Unit   |\n|---------------------|-------|--------|\n| Aashirvaad atta 5kg |     6 | cases  |\n| Taj Mahal tea 250g  |     4 | cases  |"
+ },
+ "ORD-3": {
+  "file": "data/desk/inputs/ord-3-chit.png",
+  "sha256": "a1c09f2c99a3e43b79635d70a07bfd9717633a1bb8b6461bc15a329526e18588",
+  "model": "SIE docling:ocr",
+  "text": "3 peti fortune tel 1 litre @1650\n2 box red label chai",
+  "raw": "3 peti fortune tel 1 litre @1650\n\n2 box red label chai"
+ }
+}

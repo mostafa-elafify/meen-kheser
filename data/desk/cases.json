@@ -15,10 +15,10 @@
  },
  {
   "id": "ORD-2",
-  "format": "whatsapp_text",
+  "format": "pdf",
   "lang": "en",
   "customer": "C-102",
-  "text": "Please send 6 cases Aashirvaad atta 5kg and 4 cases Taj Mahal tea 250g",
+  "file": "data/desk/inputs/ord-2-po.pdf",
   "expect": {
    "status": "hold",
    "codes": [
@@ -29,10 +29,10 @@
  },
  {
   "id": "ORD-3",
-  "format": "whatsapp_text",
+  "format": "photo",
   "lang": "hinglish",
   "customer": "C-101",
-  "text": "3 peti fortune tel 1 litre @1650, 2 box red label chai",
+  "file": "data/desk/inputs/ord-3-chit.png",
   "expect": {
    "status": "hold",
    "codes": [

@@ -67,7 +67,7 @@ async function readAny(file) {
 async function analyse(files, say) {
   if (!files.sales || !files.products) { say('محتاج على الأقل ملف المبيعات وقائمة المنتجات. اللي وصلني: ' + (Object.keys(files).join('، ') || 'مفيش') + '. ممكن تختار كل الملفات مرة واحدة.'); return; }
   say('بنربط الأسماء...'); for (const k of ['purchases', 'writeoffs', 'expenses', 'corrections']) files[k] ||= [];
-  const co = buildCompany(files, 'شركتك'); let be = await RemoteBackend.probe(); if (!be) be = new LocalBackend();
+  const co = buildCompany(files, 'شركتك'); let be = await RemoteBackend.probe(); if (!be) { say('مفيش اتصال بسيرفر SIE، فمش هعرض نتيجة بديلة. جرب تاني بعد شوية.'); return; }
   try { const res = await resolveAll(co, be); S.tab = 'findings'; S.bnMsg = ''; await load(co, res, 'upload'); window.scrollTo(0, 0); } catch (err) { say('فشل الربط: ' + err.message); }
 }
 function viewFindings() {
@@ -136,7 +136,7 @@ document.addEventListener('click', async (e) => {
     const st = $('#upStatus'); const files = {}; for (const i of document.querySelectorAll('[data-file]')) if (i.files[0]) { const r = await readAny(i.files[0]); const t = isExcel(i.files[0]) ? (r.tables[i.dataset.file] || Object.values(r.tables)[0]) : Object.values(r.tables)[0] || parseCSV(await i.files[0].text()); if (t) files[i.dataset.file] = t; }
     if (!files.sales || !files.products) { st.textContent = 'محتاج على الأقل ملف المبيعات وقائمة المنتجات.'; return; }
     st.textContent = 'بنربط الأسماء...'; for (const k of ['purchases', 'writeoffs', 'expenses', 'corrections']) files[k] ||= [];
-    const co = buildCompany(files, 'شركتك'); let be = await RemoteBackend.probe(); if (!be) be = new LocalBackend();
+    const co = buildCompany(files, 'شركتك'); let be = await RemoteBackend.probe(); if (!be) { st.textContent = 'مفيش اتصال بسيرفر SIE، فمش هعرض نتيجة بديلة. جرب تاني بعد شوية.'; return; }
     try { const res = await resolveAll(co, be); S.tab = 'findings'; await load(co, res, 'upload'); } catch (err) { st.textContent = 'فشل الربط: ' + err.message; }
   }
 });

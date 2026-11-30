@@ -5,7 +5,8 @@ export const D = { data: null, shop: null, open: new Set(['ORD-1']), decisions: 
 
 export const I18N = {
   en: { desk: 'Orders', loss: 'Losses', sie: 'SIE', upload: 'Upload', how: 'How', gear: '⚙ LLM wording', legacy: 'This screen is the original loss-finder (Arabic). It reads the shop\'s sales, stock and expense files and finds money leaking out. The English version of this screen is not written yet.',
-    FMT: { whatsapp_text: 'WhatsApp text', voice: 'Voice note', photo: 'Photo of handwritten list', pdf: 'PDF purchase order' },
+    FMT: { whatsapp_text: 'WhatsApp text', voice: 'Voice note', photo: 'Photo of a printed order sheet', pdf: 'PDF purchase order' },
+    readBy: (m) => `Read from the file by ${m}`, caseEng: (e) => `Matched by ${e.name} · ${e.model}`,
     ST: { ready_for_approval: 'Ready for approval', ask: 'Asking, not guessing', hold: 'Held by a rule' },
     DEC: { accept: 'accepted', hold: 'held', ask: 'ask', not_in_catalogue: 'not in catalogue', backorder: 'out of stock' },
     shopLine: (n, c) => `${n} · ${c} buyers`, arrived: (n) => `${n} orders arrived on WhatsApp`, heldN: 'Held by a rule', risk: 'Money at risk', value: 'Order value', riskOf: (v) => `${v} at risk`,
@@ -15,7 +16,8 @@ export const I18N = {
     pending: 'The reply waits for your approval. It is not sent on its own because it commits money.', sentOk: 'The reply passed the guard and was sent.', actionH: 'Action', approve: 'Approve order and send confirmation', reject: 'Reject', override: 'Allow an exception (owner decision)', keep: 'Keep it held', asked: 'The question was sent to the buyer. The order continues when they reply.',
     yourDec: 'Your decision', decs: { approved: 'approved', rejected: 'rejected', override: 'exception', kept: 'kept held' }, json: 'JSON output', qty: 'qty', asked_price: 'asked price', conf: 'match confidence', gap: 'gap to runner-up', maybe: 'could be', nomatch: 'no matching item', loading: 'Loading...' },
   ar: { desk: 'مكتب الطلبات', loss: 'مين خسر', sie: 'الربط بـ SIE', upload: 'ارفع بياناتك', how: 'إزاي بيشتغل', gear: '⚙ نص بالذكاء الاصطناعي', legacy: '',
-    FMT: { whatsapp_text: 'نص واتساب', voice: 'رسالة صوتية', photo: 'صورة قائمة مكتوبة بخط اليد', pdf: 'PDF أمر شراء' },
+    FMT: { whatsapp_text: 'نص واتساب', voice: 'رسالة صوتية', photo: 'صورة ورقة طلب مطبوعة', pdf: 'PDF أمر شراء' },
+    readBy: (m) => `اتقرا من الملف بـ ${m}`, caseEng: (e) => `المطابقة بـ ${e.name} · ${e.model}`,
     ST: { ready_for_approval: 'جاهز للاعتماد', ask: 'بسأل بدل ما أخمّن', hold: 'متوقّف بسبب قاعدة' },
     DEC: { accept: 'مقبول', hold: 'متوقّف', ask: 'سؤال', not_in_catalogue: 'مش في الكتالوج', backorder: 'مفيش مخزون' },
     shopLine: (n, c) => `${n} · ${c} مشترين`, arrived: (n) => `${n} طلبات وصلت واتساب`, heldN: 'اتوقّفوا بقاعدة', risk: 'معرّض للخسارة', value: 'قيمة الطلب', riskOf: (v) => `معرّض للخسارة ${v}`,
@@ -45,10 +47,11 @@ function caseCard({ meta, result: r }) {
   <div class="head" data-dtoggle="${r.order_id}"><div class="rank">${esc(r.order_id.slice(-1))}</div><div><h3 dir="auto">${esc(r.customer.name)}</h3><p><span class="badge">${T.FMT[meta.format] || meta.format}</span><span class="badge">${LANG[meta.lang] || meta.lang}</span><span class="badge ${cls}">${T.ST[r.status]}</span>${dec ? `<span class="badge">${T.yourDec}: ${T.decs[dec]}</span>` : ''}</p></div>
   <div class="money"><b>${r.total ? ltr(inr(r.total)) : '—'}</b><small>${r.at_risk ? T.riskOf(ltr(inr(r.at_risk))) : T.value}</small></div></div>
   <div class="body">
-   <h4>${T.asRecv}</h4><div class="bubble in" dir="auto">${esc(meta.text)}</div>
+   ${meta.extraction ? `<h4>${T.asRecv}</h4>${/\.(png|jpe?g)$/i.test(meta.extraction.file) ? `<img class="inimg" src="${esc(meta.extraction.file)}" alt="">` : `<p class="muted"><a href="${esc(meta.extraction.file)}" target="_blank" rel="noopener">${esc(meta.extraction.file.split('/').pop())}</a></p>`}<h4>${T.readBy(esc(meta.extraction.model))}</h4>` : `<h4>${T.asRecv}</h4>`}<div class="bubble in" dir="auto">${esc(meta.text)}</div>
    <h4>${T.out}</h4><div class="dls">${lines}</div>
    ${r.reasons.length ? `<h4>${T.why}</h4><ul class="why">${r.reasons.map((x) => `<li dir="auto">${esc(x)}</li>`).join('')}</ul>` : ''}
    <h4>${T.replyH(LANG[m.lang])}</h4><div class="bubble out" dir="auto">${esc(m.text)}</div>
+   <p class="muted">${esc(T.caseEng(r.engine))}</p>
    <ul class="guard"><li class="gt">${T.guardH}</li>${guard}</ul><p class="muted">${note}</p>
    <div class="action"><b>${T.actionH}</b><div class="btns" style="margin-top:8px">${act}</div></div>
    <details><summary>${T.json}</summary><pre dir="ltr">${esc(JSON.stringify(r, null, 1))}</pre></details>
