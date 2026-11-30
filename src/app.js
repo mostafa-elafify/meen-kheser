@@ -55,14 +55,14 @@ function viewFindings() {
   ${a.findings.length ? a.findings.map(card).join('') : '<div class="panel">مفيش مشاكل واضحة في البيانات دي. جرّب بيانات أطول من 4 شهور على الأقل.</div>'}`;
 }
 function viewSie() {
-  const r = S.res; const nm = Object.entries(r.names); const low = nm.filter(([, v]) => v.margin < 0.02).length; const ex = Object.entries(r.expenses);
+  const r = S.res; const nm = Object.entries(r.names); const low = nm.filter(([, v]) => v.margin < 0.01).length; const ex = Object.entries(r.expenses);
   const byRaw = {}; for (const [n, v] of nm) (byRaw[v.sku] ||= []).push(n);
   const sample = Object.entries(byRaw).slice(0, 7).flatMap(([sku, ns]) => ns.slice(0, 3).map((n) => [n, S.co.sku_master.find((k) => k.id === sku)?.ar || sku, r.names[n].score.toFixed(3), r.names[n].margin.toFixed(3)]));
   const acc = r.accuracy ? `<p>اختبار على البيانات التجريبية (عندنا الإجابة الصحيحة): المنتجات <b>${r.accuracy.products.correct}/${r.accuracy.products.total}</b>، تصنيف المصروفات <b>${r.accuracy.expenses.correct}/${r.accuracy.expenses.total}</b>.</p>` : '';
   const eng = r.model === 'local-ngram' ? '<span class="pill off">مطابقة محلية بديلة (مش SIE)</span>' : `<span class="pill">SIE · ${esc(r.model)}</span>`;
   return `<div class="panel"><h3>SIE بيحل الجزء الفوضوي: نفس المنتج مكتوب 5 طرق مختلفة ${eng}</h3>
   <p>أنظمة الكاشير والجرد وفواتير الموردين مش بتكتب اسم المنتج بنفس الطريقة (<code>زيت عباد الشمس 1 لتر</code> / <code>SUNFL OIL 1LTR</code> / <code>كرتونة 12 زيت شمس 1ل</code>). من غير ربطهم، مبيعات صنف وتكلفته مش هتتقابل وهتطلع الأرباح غلط. SIE (<code>encode</code>) بيحوّل كل اسم لمتجه، وبنقارنه بقائمة المنتجات، وقاعدة بسيطة بتتأكد إن الحجم متطابق (1 لتر مش 2 لتر).</p>
-  <p>${nm.length} اسم خام ← ${S.co.sku_master.length} منتج. ${low} ربط بثقة منخفضة (فرق صغير عن ثاني أقرب منتج) بيتعلّم "راجعه". ${esc(r.encodeCalls)} نداءات <code>encode</code> على ${esc(r.model)} (${esc(r.engine)}).</p>${acc}
+  <p>${nm.length} اسم خام ← ${S.co.sku_master.length} منتج. ${low} ربط بثقة منخفضة (فرق صغير عن ثاني أقرب منتج، أقل من 0.01) بيتعلّم "راجعه". ${esc(r.encodeCalls)} نداءات <code>encode</code> على ${esc(r.model)} (${esc(r.engine)}).</p>${acc}
   <h4>أمثلة ربط أسماء المنتجات</h4>${table(['الاسم زي ما اتكتب', 'المنتج اللي SIE ربطه', 'التشابه', 'الفرق عن التاني'], sample)}
   <h4>تصنيف أوصاف المصروفات (بند "بنزين عربية التوصيل" و"fuel - delivery van" و"سولار" لازم يتجمعوا)</h4>${table(['الوصف زي ما اتكتب', 'الفئة', 'التشابه', 'الفرق'], ex.slice(0, 18).map(([d, v]) => [d, expCatAr(v.cat), v.score.toFixed(3), v.margin.toFixed(3)]))}</div>
   <div class="panel"><h3>فواتير الموردين ← الأصناف</h3><p>كل فاتورة مورد بتتربط بصنف بنفس الطريقة، وبعدين متوسط سعر الشراء الفعلي بيتحسب لكل صنف وكل شهر. ده اللي بيكشف إن تكلفة الصنف في القائمة قديمة (زي الزيت: 52 جنيه في القائمة والفواتير بتقول 61).</p></div>`;
