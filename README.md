@@ -152,4 +152,4 @@ This project was designed and written with an AI assistant (Instinct) working on
 - The GitHub Pages build is static: it uses the matches SIE computed at build time. Uploaded files get live SIE only from `npm start`.
 - Per-employee findings should be handled with care. The tool flags a pattern in the data, not a person's intent.
 
-MIT license.
+MIT license. Superlinked has permission to republish this project as an example.
