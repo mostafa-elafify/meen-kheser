@@ -47,6 +47,16 @@ All runs used open-source `sie-server` 0.11.3 on one CPU, 2 GB RAM, no GPU. Noth
 - **The guard is rule-based** (five checks: no cost or margin disclosed, no commitment before approval, reply language matches the buyer, every rupee figure comes from the computed order, no other buyer named). It is not an SIE guard model yet.
 - Thresholds (`src/desk.js`, `THRESH`) were set by looking at scores on this sample catalogue. They are readable rules, not a trained model, and 14 items is a small catalogue.
 
+### SIE models used in the order desk (what really ran)
+
+| SIE model | Job | Called from | Ran? |
+| --- | --- | --- | --- |
+| `intfloat/multilingual-e5-small` (`encode`, dense) | Match each order line, in Arabic, Hinglish, Hindi or English, to the catalogue; the cosine score and the gap to the runner-up are the shown confidence | `api/sie.js`, `src/desk.js`, `scripts/desk-build.mjs` | Yes, local `sie-server` |
+| `docling` (`extract`) | Read the table of the PDF purchase order | `scripts/desk-extract.py` | Yes, local `sie-server` |
+| `docling:ocr` (`extract`) | Read the image of a printed order sheet | `scripts/desk-extract.py` | Yes, local `sie-server` |
+| `openai/whisper-large-v3-turbo` | Voice notes | not wired into a run | No, the machine has too little RAM |
+| any SIE guard model | Reply check | not used | No, the guard is rule-based (see above) |
+
 ## Run it
 
 ```
