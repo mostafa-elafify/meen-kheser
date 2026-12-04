@@ -72,7 +72,8 @@ Local SIE: `pip install sie-server`, then `sie-server serve --device cpu --port 
 # Part 2: the loss-finder (original build)
 
 - Live demo (Arabic-first): https://mostafa-elafify.github.io/meen-kheser/
-- Demo video (Egyptian Arabic narration, English technical terms): [https://github.com/mostafa-elafify/meen-kheser/raw/main/video/meen-kheser-demo.mp4](https://github.com/mostafa-elafify/meen-kheser/raw/main/video/meen-kheser-demo.mp4)
+- **Order-desk demo video (2 min 20 s, Egyptian Arabic narration, English technical terms):** [video/order/meen-kheser-order-desk-demo.mp4](https://github.com/mostafa-elafify/meen-kheser/raw/main/video/order/meen-kheser-order-desk-demo.mp4). It shows a recording of a real local `sie-server` run (`docling`, `docling:ocr`, `multilingual-e5-small`) and the five cases. The log is in `video/sie-run.log`, the script that produced it is `video/run-live.sh`. Voice and handwriting are not shown because they were not run.
+- Earlier video of the loss-finder (Part 2 only, not the order desk): [video/meen-kheser-demo.mp4](https://github.com/mostafa-elafify/meen-kheser/raw/main/video/meen-kheser-demo.mp4)
 - Source: https://github.com/mostafa-elafify/meen-kheser
 
 ## The five problems it finds

@@ -3,7 +3,7 @@
 **Event:** Infer-a-thon (Geek Room x Superlinked), Track 1, Agentic Businesses in India. Solo entry: Mostafa Elafify.
 **Repo:** https://github.com/mostafa-elafify/meen-kheser
 **Live demo (saved results of real SIE runs):** https://mostafa-elafify.github.io/meen-kheser/
-**Demo video:** not recorded yet.
+**Demo video:** https://github.com/mostafa-elafify/meen-kheser/raw/main/video/order/meen-kheser-order-desk-demo.mp4 (2 min 20 s, recording of a real local SIE run plus the five cases)
 
 ## One-paragraph description
 Meen Kheser is a WhatsApp order desk for a small FMCG distributor (a made-up one, Sharma Distributors, Pune). An order arrives as a text message, a PDF purchase order or an image of an order sheet, in Arabic, Hinglish, Hindi or English. The agent pulls out typed order lines, matches each line to the catalogue with SIE embeddings and shows its confidence, asks the buyer instead of guessing when two items are too close, then checks price against cost and the buyer's credit limit and history. It decides ready for approval, ask or hold, explains why with the rupee amounts, and writes the reply in the buyer's language. A guard checks every reply before it is sent. Anything that commits money waits for the owner's approval. Output is JSON plus the messages.
