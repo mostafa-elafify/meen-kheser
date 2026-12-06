@@ -1,0 +1,109 @@
+1
+00:00:00,300 --> 00:00:07,000
+I'm Mostafa. This is Meen Kheser: a WhatsApp order desk for a
+small distributor in Pune.
+
+2
+00:00:07,000 --> 00:00:12,000
+Orders arrive as text, PDFs and photos, in different languages.
+
+3
+00:00:12,000 --> 00:00:17,200
+Everything you see here ran for real on SIE.
+
+4
+00:00:17,400 --> 00:00:22,500
+This is a live run on an open-source sie-server on this machine.
+
+5
+00:00:22,500 --> 00:00:27,000
+First, SIE reads the PDF with the docling model, and the printed
+sheet photo with docling OCR,
+
+6
+00:00:27,000 --> 00:00:31,900
+and prints the lines out as text.
+
+7
+00:00:32,000 --> 00:00:38,000
+Then SIE encode with multilingual-e5-small turns each line into
+an embedding,
+
+8
+00:00:38,000 --> 00:00:44,700
+and the system matches it to the catalogue. That's where the
+confidence number comes from.
+
+9
+00:00:44,900 --> 00:00:49,000
+Order 1, in Arabic: five cartons of Maggi Indomie.
+
+10
+00:00:49,000 --> 00:00:54,500
+The name is misspelled, but SIE matches it to Maggi 70 g at
+confidence 0.945.
+
+11
+00:00:54,500 --> 00:01:02,600
+The reply goes back in Arabic, and waits for the owner's
+approval because it commits money.
+
+12
+00:01:02,800 --> 00:01:07,500
+Order 2, an English PDF. SIE reads the table out of the file.
+
+13
+00:01:07,500 --> 00:01:16,600
+The account is 15,580 rupees over its credit limit, so the
+system holds the order and explains why.
+
+14
+00:01:16,800 --> 00:01:22,500
+Order 3, a photo of a printed sheet in Hinglish. SIE's OCR reads
+it.
+
+15
+00:01:22,500 --> 00:01:28,000
+The buyer asked 1,650; the cost is 1,690.
+
+16
+00:01:28,000 --> 00:01:33,400
+So the system holds the order: a 120-rupee loss.
+
+17
+00:01:33,600 --> 00:01:38,000
+Order 4: five peti aashirvaad atta. Could be 5 kg or 10 kg.
+
+18
+00:01:38,000 --> 00:01:45,400
+The gap between the two scores is only 0.004, so it asks the
+buyer instead of guessing.
+
+19
+00:01:45,600 --> 00:01:52,000
+The last order is in Hindi, in Devanagari script, and the reply
+comes back in Hindi too.
+
+20
+00:01:52,200 --> 00:01:58,000
+The live check: tests/desk.mjs asks SIE and confirms every
+decision is unchanged.
+
+21
+00:01:58,000 --> 00:02:05,700
+Every reply passes a guard before it's sent, and that guard is
+rules, not a model.
+
+22
+00:02:05,900 --> 00:02:11,000
+And the limits, honestly: no voice notes or handwriting yet.
+
+23
+00:02:11,000 --> 00:02:16,500
+The public site shows saved results from a real run, because no
+SIE server is hosted.
+
+24
+00:02:16,500 --> 00:02:20,600
+The code is on GitHub.
+
