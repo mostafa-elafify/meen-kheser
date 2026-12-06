@@ -72,7 +72,7 @@ Local SIE: `pip install sie-server`, then `sie-server serve --device cpu --port 
 # Part 2: the loss-finder (original build)
 
 - Live demo (Arabic-first): https://mostafa-elafify.github.io/meen-kheser/
-- **Order-desk demo video (2 min 20 s, Egyptian Arabic narration, English technical terms):** [video/order/meen-kheser-order-desk-demo.mp4](https://github.com/mostafa-elafify/meen-kheser/raw/main/video/order/meen-kheser-order-desk-demo.mp4). It shows a recording of a real local `sie-server` run (`docling`, `docling:ocr`, `multilingual-e5-small`) and the five cases. The log is in `video/sie-run.log`, the script that produced it is `video/run-live.sh`. Voice and handwriting are not shown because they were not run.
+- **Order-desk demo video (2 min 20 s, Egyptian Arabic narration, English subtitles burned in):** [video/order/meen-kheser-order-desk-demo.mp4](https://github.com/mostafa-elafify/meen-kheser/raw/main/video/order/meen-kheser-order-desk-demo.mp4) (the subtitle text is in `video/order/demo.en.srt`). It shows a recording of a real local `sie-server` run (`docling`, `docling:ocr`, `multilingual-e5-small`) and the five cases. The script that reproduces the run is `video/run-live.sh`. Voice and handwriting are not shown because they were not run.
 - Earlier video of the loss-finder (Part 2 only, not the order desk): [video/meen-kheser-demo.mp4](https://github.com/mostafa-elafify/meen-kheser/raw/main/video/meen-kheser-demo.mp4)
 - Source: https://github.com/mostafa-elafify/meen-kheser
 
@@ -154,7 +154,7 @@ tests/                     audit, LLM guard, CSV round trip (offline and with li
 
 ## AI assistance disclosure
 
-This project was designed and written with an AI assistant (Instinct) working on behalf of Mostafa Elafify, who chose the idea (a tool that finds the problems an owner does not know about and says how much money they cost) and directed the work. The assistant wrote the code, the seed-data generator, the Arabic text, this README and the demo narration (text-to-speech), and recorded the demo. SIE is used for the name matching and classification described above. There is no generative model in the default build.
+This project was designed and written with an AI assistant (Instinct) working on behalf of Mostafa Elafify, who chose the idea (a tool that finds the problems an owner does not know about and says how much money they cost) and directed the work. The assistant wrote the code, the seed-data generator, the Arabic text, this README and the demo narration (text-to-speech), and recorded the demo. The English subtitles were translated by the assistant from that narration. SIE is used for the name matching and classification described above. There is no generative model in the default build.
 
 ## Honest limits
 
